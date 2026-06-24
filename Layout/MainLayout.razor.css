@@ -1,0 +1,97 @@
+/* MainLayout — app shell. Scoped CSS, tokens only (no hard-coded values). */
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Skip link: off-screen until focused, then pinned top-left. */
+.layout__skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--z-toast);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--space-4)));
+    transition: transform var(--transition-fast) var(--ease-standard);
+}
+
+.layout__skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+.layout__header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.layout__header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: var(--layout-max-width);
+    min-height: var(--header-height);
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter);
+}
+
+.layout__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
+    text-decoration: none;
+}
+
+.layout__brand-mark {
+    color: var(--color-primary);
+    font-size: var(--font-size-lg);
+}
+
+.layout__main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding: var(--space-8) var(--layout-gutter);
+}
+
+.layout__main:focus {
+    outline: none;
+}
+
+.layout__footer {
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.layout__footer-inner {
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding: var(--space-5) var(--layout-gutter);
+}
+
+@media (max-width: 640px) {
+    .layout__main {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .layout__brand-text {
+        font-size: var(--font-size-sm);
+    }
+}

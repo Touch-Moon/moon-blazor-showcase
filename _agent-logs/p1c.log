@@ -1,0 +1,32 @@
+Everything is correct and complete. Here's a summary of what was built:
+
+---
+
+## What was created
+
+**6 files, no shared files touched.**
+
+### `Pages/EarthStrong.razor` + `EarthStrong.razor.css`
+
+Two sections, scoped to the page:
+
+**Hero** (`es-hero`) — brand-50 background, CSS grid 2-col on desktop (stacks on mobile with image first for visual impact). H1 with a `display: block` accent span in `--color-primary`. Two CTA links styled as `.btn--primary` / `.btn--secondary`. Hero image is `aria-hidden` + `alt=""` (decorative — the text carries all meaning).
+
+**Product card grid** (`es-products`) — `role="list"` ul, 3→2→1 column responsive grid. Each card: `<article>` with `.card--raised.card--interactive`, a media slot for the SVG, a body with badge + H3 + description, and a footer link with a translated arrow on hover. Each link has a unique `aria-label` to distinguish identical "Product details" text for screen readers.
+
+**Accessibility checklist:**
+- One `<h1>` → three `<h3>` (correct order, no skips)
+- Both `<section>` elements carry `aria-labelledby` (landmark regions)
+- `role="list"` on the `<ul>` (compensates for CSS `list-style: none`)
+- SVG arrows are `aria-hidden="true"`; decorative badges have color + text (not color alone)
+- All interactive elements reachable by keyboard with `:focus-visible` rings
+
+### `wwwroot/assets/earthstrong/*.svg`
+
+Four SVGs using only the brand color palette from `tokens.scss`:
+- **hero.svg** — prairie landscape with crop rows, tree clusters, and grain bin silhouette
+- **product-soil-optimizer.svg** — soil cross-section with layered strata and branching root system
+- **product-foliar-boost.svg** — stylized leaf with spray droplets and vein detail
+- **product-yield-complex.svg** — three wheat stalks with kernels and awns
+
+**Token compliance:** zero hard-coded hex or px values in `EarthStrong.razor.css` — every design-meaningful value references a `var(--*)` token from the contract, including the corrected `min-height: var(--space-10)` for the button.

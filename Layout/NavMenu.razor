@@ -1,0 +1,58 @@
+@implements IDisposable
+@inject NavigationManager Nav
+
+@* Semantic primary navigation. Each link is a native <a> (keyboard focusable),
+   and the active route carries aria-current="page" recomputed on every
+   LocationChanged. *@
+<nav class="nav" aria-label="Primary">
+    <ul class="nav__list">
+        @foreach (var item in Items)
+        {
+            var active = IsActive(item.Href);
+            <li class="nav__item">
+                <a class="nav__link @(active ? "nav__link--active" : null)"
+                   href="@item.Href"
+                   aria-current="@(active ? "page" : null)">
+                    @item.Label
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@code {
+    private sealed record NavItem(string Href, string Label);
+
+    // Href values are base-relative. "" is the Gallery (route "/").
+    private static readonly NavItem[] Items =
+    {
+        new("", "Gallery"),
+        new("earth-strong", "Earth Strong"),
+        new("data", "Data"),
+    };
+
+    protected override void OnInitialized() =>
+        Nav.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) =>
+        StateHasChanged();
+
+    private bool IsActive(string href)
+    {
+        var current = Nav.ToBaseRelativePath(Nav.Uri);
+
+        // Drop any query string / fragment before comparing.
+        var cut = current.IndexOfAny(new[] { '?', '#' });
+        if (cut >= 0)
+        {
+            current = current[..cut];
+        }
+
+        return string.Equals(
+            current.Trim('/'),
+            href.Trim('/'),
+            StringComparison.OrdinalIgnoreCase);
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

@@ -1,0 +1,94 @@
+# Builds the Blazor WebAssembly app and publishes it to GitHub Pages.
+#
+# Live target: https://touch-moon.github.io/moon-blazor-showcase
+#
+# Because the site is served from the "/moon-blazor-showcase/" project-pages
+# subpath (not the domain root), the published index.html/404.html must have
+# their <base href> rewritten from "/" to "/moon-blazor-showcase/" so that every
+# relative asset, _framework/ request, and in-app route resolves correctly.
+# Locally those files keep href="/" so `dotnet run` works at the root.
+name: Deploy to GitHub Pages
+
+on:
+  # Auto-deploy on every push to main.
+  push:
+    branches: [main]
+  # Allow a manual run from the Actions tab.
+  workflow_dispatch:
+
+# Least-privilege token scopes required by actions/deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment at a time; let an in-progress run finish rather than
+# cancelling it (avoids publishing a half-built site).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Single source of truth for the subpath. Trailing slash is required by
+      # <base href>. Change this (and the repo name) together if the repo is
+      # ever renamed.
+      BASE_HREF: /moon-blazor-showcase/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore moon-blazor-showcase.csproj
+
+      # Publish runs the SassCompiler (tokens.scss -> tokens.css) and emits the
+      # static site to build_output/wwwroot.
+      - name: Publish
+        run: >
+          dotnet publish moon-blazor-showcase.csproj
+          --configuration Release
+          --no-restore
+          --output build_output
+
+      # Rewrite <base href="/" /> -> <base href="/moon-blazor-showcase/" /> in
+      # BOTH the app shell and the SPA 404 fallback. They are byte-for-byte
+      # copies, so both must be patched identically.
+      - name: Rewrite base href for the project subpath
+        run: |
+          set -euo pipefail
+          for file in index.html 404.html; do
+            path="build_output/wwwroot/$file"
+            sed -i "s|<base href=\"/\" />|<base href=\"$BASE_HREF\" />|g" "$path"
+            echo "----- $file -----"
+            grep '<base href' "$path"
+          done
+
+      # GitHub Pages otherwise runs the output through Jekyll, which strips files
+      # and folders beginning with "_" (e.g. Blazor's _framework/). .nojekyll
+      # disables that. It already ships in wwwroot/, but re-assert it so a
+      # publish that drops it can't break the deploy.
+      - name: Ensure .nojekyll exists
+        run: touch build_output/wwwroot/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build_output/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

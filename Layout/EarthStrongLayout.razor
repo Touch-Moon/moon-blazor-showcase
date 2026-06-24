@@ -1,0 +1,147 @@
+@inherits LayoutComponentBase
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+@* ── PageLoader — 5-column stair transition (GSAP) ─────────────────────── *@
+<div class="es-loader__bg"></div>
+<div class="es-loader__stairs">
+    <div class="es-loader__col"></div>
+    <div class="es-loader__col"></div>
+    <div class="es-loader__col"></div>
+    <div class="es-loader__col"></div>
+    <div class="es-loader__col"></div>
+</div>
+
+@* ── Header ─────────────────────────────────────────────────────────────── *@
+<header class="es-header" style="height:138px; transition:height 0.6s cubic-bezier(0.19,1,0.22,1);">
+    <div class="es-header__bg" style="transform:translate3d(0,-100%,0); transition:transform 0.6s cubic-bezier(0.19,1,0.22,1);"></div>
+    <div class="es-header__inner">
+        <a href="earth-strong" class="es-header__logo">
+            <img src="assets/earthstrong/images/logo/earthstrong-logo.svg"
+                 alt="Earthstrong Canada" width="175" height="32"
+                 style="filter:brightness(0) invert(1); transition:filter 0.6s cubic-bezier(0.19,1,0.22,1);" />
+        </a>
+        <nav class="es-header__nav" aria-label="Main navigation" style="gap:53px;">
+            <a href="#" class="es-header__nav-link" style="color:#fff;">Nutrition</a>
+            <a href="#" class="es-header__nav-link" style="color:#fff;">Vision</a>
+            <a href="#" class="es-header__nav-link" style="color:#fff;">About</a>
+            <a href="#" class="es-header__nav-link" style="color:#fff;">Contact</a>
+        </nav>
+        <button class="es-header__hamburger" aria-label="Open menu" aria-expanded="false" type="button">
+            <span class="es-header__ham-open" style="opacity:1;">
+                <span style="background-color:#fff;"></span>
+                <span style="background-color:#fff;"></span>
+            </span>
+            <span class="es-header__ham-close" style="opacity:0;">
+                <span style="transform:rotate(-45deg);"></span>
+                <span style="transform:rotate(45deg);"></span>
+            </span>
+        </button>
+    </div>
+</header>
+
+@* ── Mobile Menu Overlay ─────────────────────────────────────────────────── *@
+<div class="es-mobile-menu"
+     style="clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%); opacity:0; pointer-events:none; transition:clip-path 0.6s cubic-bezier(0.86,0,0.07,1), opacity 0.6s linear;">
+    <nav class="es-mobile-menu__nav" aria-label="Mobile navigation" style="padding-top:138px;">
+        <a href="#" class="es-mobile-menu__link" style="transform:translateX(3em);opacity:0;">Nutrition</a>
+        <a href="#" class="es-mobile-menu__link" style="transform:translateX(3em);opacity:0;">Vision</a>
+        <a href="#" class="es-mobile-menu__link" style="transform:translateX(3em);opacity:0;">About</a>
+        <a href="#" class="es-mobile-menu__link" style="transform:translateX(3em);opacity:0;">Contact</a>
+        <a href="#" class="es-mobile-menu__link" style="transform:translateX(3em);opacity:0;">Dealer Login</a>
+    </nav>
+</div>
+
+@* ── Main — full-bleed, no wrapper ─────────────────────────────────────── *@
+<main id="main-content">
+    @Body
+</main>
+
+@* ── Footer ─────────────────────────────────────────────────────────────── *@
+<footer class="es-footer">
+    <div class="es-footer__inner">
+        <div class="es-footer__grid">
+
+            <div class="es-footer__brand">
+                <a href="earth-strong" class="es-footer__logo">
+                    <img src="assets/earthstrong/images/logo/earthstrong-logo.svg"
+                         alt="Earthstrong Canada" width="175" height="32" />
+                </a>
+                <p class="es-footer__tagline">Rooted In Efficiency</p>
+                <p class="es-footer__desc">
+                    A subsidiary of Floratine Products Group.<br />
+                    Est. 2021 — Western Canada.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="es-footer__col-title">Menu</h3>
+                <nav class="es-footer__nav">
+                    <a href="#" class="es-footer__nav-link">Nutrition</a>
+                    <a href="#" class="es-footer__nav-link">Vision</a>
+                    <a href="#" class="es-footer__nav-link">About</a>
+                    <a href="#" class="es-footer__nav-link">Contact</a>
+                </nav>
+            </div>
+
+            <div>
+                <h3 class="es-footer__col-title">Contact Us</h3>
+                <a href="mailto:info@strongterra.com" class="es-footer__email">info@strongterra.com</a>
+                <a href="tel:2045834427" class="es-footer__phone">(204)-583-4427</a>
+            </div>
+
+            <div class="es-footer__col4">
+                <div>
+                    <h3 class="es-footer__col-title">Follow us</h3>
+                    <p class="es-footer__social-placeholder">Coming soon</p>
+                </div>
+                <div class="es-footer__badge">
+                    <button type="button" class="es-scroll-up-badge" aria-label="Scroll to top"
+                            onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                        <svg viewBox="0 0 100 100" width="80" height="80" class="es-scroll-up-badge__svg">
+                            <defs>
+                                <path id="scrollUpCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text fill="white" font-size="10" letter-spacing="3">
+                                <textPath href="#scrollUpCircle">SCROLL UP · SCROLL UP · SCROLL UP ·</textPath>
+                            </text>
+                        </svg>
+                        <span class="es-scroll-up-badge__arrow">&#x2191;</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="es-footer__bottom">
+            <p class="es-footer__copy">© 2025 Earthstrong Canada. All rights reserved.</p>
+            <div class="es-footer__legal">
+                <a href="#" class="es-footer__legal-link">Privacy Policy</a>
+                <a href="#" class="es-footer__legal-link">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Nav.LocationChanged += OnLocationChanged;
+            await JS.InvokeVoidAsync("esLayout.init");
+        }
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        await JS.InvokeVoidAsync("esLayout.playPageTransition");
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+        return ValueTask.CompletedTask;
+    }
+}

@@ -1,0 +1,455 @@
+/* ============================================================
+   EarthStrongLayout.razor.css
+   Source: Earth_Strong/src/styles/_layout.scss (variables resolved)
+   $c-dark=#141414  $c-white=#ffffff  $ease-smooth=cubic-bezier(0.19,1,0.22,1)
+   $ease-expo=cubic-bezier(0.86,0,0.07,1)  $ease-soft=cubic-bezier(0.23,1,0.32,1)
+   ============================================================ */
+
+/* ── PageLoader — Stair Transition ─────────────────────────────────────────── */
+
+.es-loader__bg {
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    z-index: 101;
+    pointer-events: none;
+    display: none;
+}
+
+.es-loader__stairs {
+    position: fixed;
+    inset: 0;
+    z-index: 102;
+    display: flex;
+    pointer-events: none;
+}
+
+.es-loader__col {
+    flex: 1;
+    height: 100%;
+    background-color: #141414;
+    transform-origin: bottom center;
+    will-change: transform;
+    display: none;
+}
+
+/* ── Main — full-bleed reset ────────────────────────────────────────────────── */
+
+main#main-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+
+.es-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    /* height set via inline style, animated by JS */
+}
+
+.es-header__bg {
+    position: absolute;
+    inset: 0;
+    background-color: #ffffff;
+    z-index: 1;
+    /* transform set via inline style + animated by JS */
+}
+
+.es-header__inner {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+@media (min-width: 768px) {
+    .es-header__inner { padding-inline: 3rem; }
+}
+
+@media (min-width: 1024px) {
+    .es-header__inner { padding-inline: 5rem; }
+}
+
+.es-header__logo {
+    flex-shrink: 0;
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.es-header__logo img {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+    /* filter set via inline style + animated by JS */
+}
+
+/* Desktop nav — hidden on mobile, flex on ≥1024px */
+.es-header__nav {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .es-header__nav {
+        display: flex;
+        align-items: center;
+        /* gap set via inline style: 53px */
+    }
+}
+
+.es-header__nav-link {
+    position: relative;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-decoration: none;
+    /* color set via inline style + animated by JS */
+}
+
+/* Underline bar — scales from right on hover */
+.es-header__nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.3em);
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.es-header__nav-link:hover::after,
+.es-header__nav-link--active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Hamburger — shown on mobile, hidden ≥1024px */
+.es-header__hamburger {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+@media (min-width: 1024px) {
+    .es-header__hamburger { display: none; }
+}
+
+.es-header__ham-open,
+.es-header__ham-close {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.es-header__ham-open {
+    flex-direction: column;
+    gap: 5px;
+}
+
+.es-header__ham-open span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    transition: background-color 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.es-header__ham-close span {
+    position: absolute;
+    width: 30px;
+    height: 3px;
+    background-color: #141414;
+}
+
+/* ── Mobile Menu ─────────────────────────────────────────────────────────────── */
+
+.es-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: #ffffff;
+    overflow: hidden;
+    /* clip-path, opacity, pointer-events set via inline style + JS */
+}
+
+@media (min-width: 1024px) {
+    .es-mobile-menu { display: none; }
+}
+
+.es-mobile-menu__nav {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+    .es-mobile-menu__nav { padding-inline: 3rem; }
+}
+
+@media (min-width: 1024px) {
+    .es-mobile-menu__nav { padding-inline: 5rem; }
+}
+
+.es-mobile-menu__link {
+    display: block;
+    font-family: 'Urbanist', sans-serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #141414;
+    line-height: 1.1;
+    margin-top: 0.25em;
+    text-decoration: none;
+    /* transform + opacity animated by JS */
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────────── */
+
+.es-footer {
+    background-color: #141414;
+    color: #ffffff;
+}
+
+.es-footer__inner {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+    .es-footer__inner {
+        padding-inline: 3rem;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .es-footer__inner { padding-inline: 5rem; }
+}
+
+.es-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .es-footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .es-footer__grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+
+.es-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.es-footer__logo {
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.es-footer__logo img {
+    height: 2rem;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.es-footer__tagline {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+}
+
+.es-footer__desc {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.es-footer__col-title {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6b7280;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+}
+
+.es-footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.es-footer__nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.es-footer__nav-link:hover { color: #ffffff; }
+
+.es-footer__email {
+    display: block;
+    font-family: 'Urbanist', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+}
+
+.es-footer__phone {
+    display: block;
+    font-family: 'Urbanist', sans-serif;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.es-footer__phone:hover,
+.es-footer__email:hover { color: #ffffff; }
+
+.es-footer__col4 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+    .es-footer__col4 { align-items: flex-end; }
+}
+
+.es-footer__social-placeholder {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.es-footer__badge { margin-top: 2rem; }
+
+@media (min-width: 1024px) {
+    .es-footer__badge { margin-top: 0; }
+}
+
+.es-footer__bottom {
+    border-top: 1px solid #1f2937;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .es-footer__bottom { flex-direction: row; }
+}
+
+.es-footer__copy {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.75rem;
+    color: #4b5563;
+}
+
+.es-footer__legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.es-footer__legal-link {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.75rem;
+    color: #4b5563;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.es-footer__legal-link:hover { color: #9ca3af; }
+
+/* ── Scroll-up badge ──────────────────────────────────────────────────────────── */
+
+@keyframes es-spin-up {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.es-scroll-up-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.es-scroll-up-badge__svg {
+    position: absolute;
+    inset: 0;
+    animation: es-spin-up 20s linear infinite;
+}
+
+.es-scroll-up-badge__arrow {
+    position: relative;
+    z-index: 10;
+    color: #ea5b0c;
+    font-size: 1.25rem;
+}

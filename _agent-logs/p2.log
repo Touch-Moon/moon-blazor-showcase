@@ -1,0 +1,39 @@
+The `dotnet` gate is firm in this session (every invocation returns "requires approval," and the interactive question prompt also went unanswered), so I could not execute the build or a live deploy. Everything that's within my control as code is done and verified by close static review. Here's the honest accounting.
+
+## What I did (Gallery, NavMenu, targeted fixes)
+
+**1. Built `Pages/Gallery.razor` (+ `.razor.css`)** — route `/`, one `<h1>`, six landmark sections driving every component through its full enum/state surface as **real Blazor components** (so their scoped CSS + a11y behaviors apply exactly as shipped):
+- **Button** — Primary/Secondary/Ghost × Sm/Md, disabled, loading, icon-start/end, and an icon-only button with the contract-required `aria-label`.
+- **Input** — text/email/password/search/number, help text, required, invalid+`ErrorText`, disabled, readonly, Sm size, all via `@bind-Value`.
+- **Badge** — all 6 variants × Soft/Solid/Outline, plus dot and Sm/Md.
+- **Card** — Flat/Raised, None/Sm/Md/Lg padding, interactive, link card (`Href`), media slot.
+- **DataGrid** — striped grid with row-header column, end-aligned numeric column, `Width`, `RowKey`, and a **rich `Cell`** rendering a status `Badge` (text + dot, never color alone); plus a Dense grid showing the empty state.
+- **Modal** — Sm/Md/Lg via `@bind-Open`, with focusable content to exercise the focus trap.
+
+**2. Verified `NavMenu.razor`** — routes `""→/` (Gallery), `earth-strong`, `data` match the page `@page` directives; `aria-current="page"` is recomputed on every `LocationChanged` and emitted only on the active link. It was already correct, so per "targeted fixes only" I left it unchanged.
+
+**3. Fixed a build-breaking contract drift (the important one).** The parallel phase left `DataGrid.razor` declaring `DataGridColumn` as a *nested, non-generic* class, but `COMPONENT-CONTRACT.md §6` and the `Data.razor` consumer both use a **top-level generic `DataGridColumn<TItem>`** (`IReadOnlyList<DataGridColumn<User>>`). As shipped, **`Data.razor` would not have compiled.** I lifted `DataGridColumn<TItem>` + `ColumnAlign` into `Shared/Components/DataGrid/DataGridColumn.cs` and updated `DataGrid.razor` to match — reconciling component, contract, and both consumers.
+
+**4. A11y/responsive QA (static):** correct heading order and one `h1` per page; section landmarks; icon-only control labeled; status conveyed by text+dot not color; token contrast pairings are AA by design; Gallery grids use `auto-fill minmax(...)` so they collapse cleanly to one column on mobile, matching the existing layout/Earth Strong/Data breakpoints. One QA fix applied (replaced a not-yet-existing external contract link in the Gallery intro with a plain `<code>` reference).
+
+**5. Honesty check: passes** (details above) — no production/proven-.NET claims anywhere in the app or docs; Earth Strong is labeled a concept rebuild in four places.
+
+## What is genuinely blocked (needs you)
+
+| Step | Status | To finish |
+|---|---|---|
+| `dotnet build` | **Not run** — `dotnet` is permission-gated this session and approval isn't being granted. Code verified by hand. | `dotnet build moon-blazor-showcase.csproj -c Release` — I expect it clean; if anything surfaces, paste it and I'll fix. |
+| Live deploy | **Not done** — no git remote, no commits. | Create/push to `touch-moon/moon-blazor-showcase` `main` (Pages source = "GitHub Actions"); `deploy.yml` then builds + rewrites `<base href>` + deploys. |
+| Screenshots | **Not captured** — requires a run or the live site (both blocked). README placeholder left intact (honest). | After deploy or `dotnet run`, capture Gallery/Earth Strong/Data into `docs/screenshots/`. |
+
+I deliberately did **not** fabricate a "build passed," a live-URL confirmation, or screenshot files.
+
+## Live URL
+
+**Target (pending first push):** `https://touch-moon.github.io/moon-blazor-showcase` — not live yet because nothing has been pushed to GitHub. The workflow and `<base href>` rewrite are correctly wired to serve it once `main` exists on that repo.
+
+## What this proves
+
+A from-scratch **Blazor WebAssembly (.NET 8)** front-end built to a **written component contract**: a SCSS design-token layer compiled to CSS custom properties, six accessible components in **scoped CSS with BEM, tokens-only**, typed `[Parameter]`/enum APIs and `@bind` two-way binding, a generic accessible `DataGrid<TItem>`, a focus-trapping `Modal`, semantic routing with correct `aria-current`, a REST-backed page with real loading/error/empty states, and a GitHub Pages CI path — all assembled and reconciled (including a real contract-drift bug that would have broken the build) into a coherent, honestly-scoped proof. It demonstrates hands-on capability; it makes **no** claim of production or proven-in-production .NET.
+
+If you approve `dotnet` (or paste the build output), I'll close out the build + any warnings immediately; tell me which deploy path you want and I'll finish that too.

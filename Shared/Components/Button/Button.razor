@@ -1,0 +1,97 @@
+@namespace moon_blazor_showcase.Components
+
+@* Icon-only usage: supply aria-label via AdditionalAttributes, e.g. aria-label="Delete". *@
+
+<button @attributes="AdditionalAttributes"
+        class="@ComputedClass"
+        type="@TypeString"
+        disabled="@(Disabled || Loading)"
+        aria-busy="@(Loading ? "true" : null)"
+        @onclick="OnClick">
+
+    @if (IconStart != null)
+    {
+        <span class="btn__icon" aria-hidden="true">@IconStart</span>
+    }
+
+    @if (Loading)
+    {
+        <span class="btn__spinner" aria-hidden="true"></span>
+    }
+
+    @if (ChildContent != null)
+    {
+        <span class="btn__label">@ChildContent</span>
+    }
+
+    @if (IconEnd != null)
+    {
+        <span class="btn__icon" aria-hidden="true">@IconEnd</span>
+    }
+</button>
+
+@code {
+    /// <summary>Visual emphasis variants.</summary>
+    public enum ButtonVariant { Primary, Secondary, Ghost }
+
+    /// <summary>Control size scale.</summary>
+    public enum ButtonSize { Sm, Md }
+
+    /// <summary>Maps to the HTML type attribute.</summary>
+    public enum ButtonType { Button, Submit, Reset }
+
+    /// <summary>Visual emphasis. Default: Primary.</summary>
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Primary;
+
+    /// <summary>Control size. Default: Md.</summary>
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Md;
+
+    /// <summary>HTML button type attribute. Default: Button.</summary>
+    [Parameter] public ButtonType Type { get; set; } = ButtonType.Button;
+
+    /// <summary>Disables interaction and applies disabled styling.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Displays a spinner and sets aria-busy="true"; also disables interaction.</summary>
+    [Parameter] public bool Loading { get; set; }
+
+    /// <summary>Optional leading icon slot. Decorative; aria-hidden applied automatically.</summary>
+    [Parameter] public RenderFragment? IconStart { get; set; }
+
+    /// <summary>Optional trailing icon slot. Decorative; aria-hidden applied automatically.</summary>
+    [Parameter] public RenderFragment? IconEnd { get; set; }
+
+    /// <summary>Click event callback.</summary>
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    /// <summary>Button label. Icon-only buttons must supply aria-label via AdditionalAttributes.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Pass-through attributes applied to the root button element (id, data-*, aria-*, title, etc.).</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string TypeString => Type switch
+    {
+        ButtonType.Submit => "submit",
+        ButtonType.Reset  => "reset",
+        _                 => "button",
+    };
+
+    private string ComputedClass
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("btn");
+            sb.Append(Variant switch
+            {
+                ButtonVariant.Secondary => " btn--secondary",
+                ButtonVariant.Ghost     => " btn--ghost",
+                _                       => " btn--primary",
+            });
+            sb.Append(Size == ButtonSize.Sm ? " btn--sm" : " btn--md");
+            if (Loading) sb.Append(" btn--loading");
+            return sb.ToString();
+        }
+    }
+}

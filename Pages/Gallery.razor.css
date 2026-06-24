@@ -1,0 +1,94 @@
+/* ============================================================================
+   Gallery.razor.css — scoped layout for the component gallery.
+   Only lays out the gallery's own wrapper elements; each showcased component
+   carries its own scoped styles. Tokens only (COMPONENT-CONTRACT.md §0.3).
+   ============================================================================ */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+}
+
+/* ── Intro ──────────────────────────────────────────────────────────────── */
+
+.gallery__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.gallery__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.gallery__lead {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+/* ── Section ────────────────────────────────────────────────────────────── */
+
+.gallery__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+}
+
+.gallery__heading {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.gallery__subheading {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.gallery__note {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+/* ── Rows (buttons, badges) ─────────────────────────────────────────────── */
+
+.gallery__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* ── Form grid (inputs) ─────────────────────────────────────────────────── */
+
+.gallery__form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-5);
+    align-items: start;
+}
+
+/* ── Card grid ──────────────────────────────────────────────────────────── */
+
+.gallery__card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-5);
+    align-items: stretch;
+}
+
+/* Restore body padding for a media card whose root padding is None. */
+.gallery__card-pad {
+    padding: var(--space-5);
+}

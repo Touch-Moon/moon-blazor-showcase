@@ -1,0 +1,9 @@
+All 6 new files created, no other files touched. Run `dotnet build` to verify — here's a summary of the decisions made:
+
+---
+
+**Card** — root is `<a>` when `Href` is set, else `<article>`; `Interactive` auto-enables when linked; flat/raised elevation, four padding scales, media/header/body/footer slots. All tokens, BEM classes as specified.
+
+**DataGrid** — `@typeparam TItem`; `DataGridColumn` declared as a non-generic nested class inside `DataGrid<TItem>` so it inherits `TItem` (consumers write `DataGrid<Person>.DataGridColumn`). Renders a native `<table>` with `<caption>` always present (`.visually-hidden` when `CaptionHidden`), `scope="col"` on header cells, `scope="row"` on `IsRowHeader` cells. Scroll region gets `role="region" aria-label tabindex="0"` for keyboard scrollability. Striped/Dense modifiers, empty state with fallback "No data" text.
+
+**Modal** — backdrop stays in DOM for CSS opacity/visibility transition; dialog is `@if (Open)` so AT never sees it when closed. Focus management uses `window.__mm` helpers registered once via `eval` (unavoidable in standalone Blazor WASM without modifying `wwwroot`): saves/restores focus, locks body scroll, adds a synchronous `keydown` listener on the dialog for Tab trapping (`e.preventDefault()` timing requires native JS). Blazor's async `@onkeydown` on the backdrop handles Escape only. `@bind-Open` works via `Open`/`OpenChanged` pair. `IAsyncDisposable` cleans up on unmount.

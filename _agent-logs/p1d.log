@@ -1,0 +1,25 @@
+The build needs approval to run. Here's a summary of what was created:
+
+---
+
+**3 files created, 0 shared files touched:**
+
+### `Services/ApiClient.cs`
+- `User`, `UserAddress`, `UserCompany` positional records — map directly to JSONPlaceholder's camelCase JSON via `System.Net.Http.Json`'s default case-insensitive deserialization
+- `ApiClient` takes `HttpClient` in its constructor (no DI registration needed — instantiated directly in the page using the injected `HttpClient`)
+- `GetUsersAsync(CancellationToken)` returns `IReadOnlyList<User>`
+
+### `Pages/Data.razor`
+- Route `/data`; namespace inherits project default; imports `moon_blazor_showcase.Components` and `.Services`
+- **Three explicit states** guarded by `@if`/`else if`/`else`:
+  - **Loading** — spinner + `aria-busy="true"`
+  - **Error** — `role="alert"`, danger-colored message, `<button>Retry</button>` calling `LoadAsync()` again
+  - **Grid** — `<DataGrid TItem="User">` per contract §6, 8 columns (`ID`, `Name` as row header, `Username`, `Email`, `Phone`, `Website`, `Company`, `City`), `Striped="true"`, `EmptyContent` slot populated
+- **`aria-live="polite"` region** (visually hidden, `aria-atomic`) announces every state transition to screen readers without interrupting
+- `OnInitialized` builds the columns list and wires up `ApiClient`; `OnInitializedAsync` triggers the first load
+
+### `Pages/Data.razor.css`
+- BEM block `.data-page` with elements `__heading`, `__lead`, `__state`, `__spinner`, `__state-text`, `__error-text`, `__retry`, `__empty`
+- `--error` modifier on `.data-page__state`
+- Token-only values throughout — no literals for color, spacing, font, or radius
+- `@keyframes data-page-spin` namespaced to avoid conflicts; global `prefers-reduced-motion` rule in `tokens.scss` already suppresses it at zero cost

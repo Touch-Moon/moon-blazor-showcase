@@ -1,0 +1,70 @@
+@namespace moon_blazor_showcase.Components
+
+@*
+    Badge is decorative by default (no role). If this badge is the sole carrier of a
+    status, supply accessible text: either visually-hidden content inside ChildContent
+    or aria-label via AdditionalAttributes.
+*@
+
+<span @attributes="AdditionalAttributes" class="@ComputedClass">
+    @if (Dot)
+    {
+        <span class="badge__dot" aria-hidden="true"></span>
+    }
+    @ChildContent
+</span>
+
+@code {
+    /// <summary>Semantic color variants.</summary>
+    public enum BadgeVariant { Neutral, Brand, Success, Warning, Danger, Info }
+
+    /// <summary>Fill style options.</summary>
+    public enum BadgeAppearance { Soft, Solid, Outline }
+
+    /// <summary>Size scale.</summary>
+    public enum BadgeSize { Sm, Md }
+
+    /// <summary>Semantic color. Default: Neutral.</summary>
+    [Parameter] public BadgeVariant Variant { get; set; } = BadgeVariant.Neutral;
+
+    /// <summary>Fill style. Default: Soft.</summary>
+    [Parameter] public BadgeAppearance Appearance { get; set; } = BadgeAppearance.Soft;
+
+    /// <summary>Badge size. Default: Md.</summary>
+    [Parameter] public BadgeSize Size { get; set; } = BadgeSize.Md;
+
+    /// <summary>Shows a leading decorative status dot. Always aria-hidden.</summary>
+    [Parameter] public bool Dot { get; set; }
+
+    /// <summary>Badge label content.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Pass-through attributes applied to the root span (id, aria-label, data-*, etc.).</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ComputedClass
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("badge");
+            sb.Append(Variant switch
+            {
+                BadgeVariant.Brand   => " badge--brand",
+                BadgeVariant.Success => " badge--success",
+                BadgeVariant.Warning => " badge--warning",
+                BadgeVariant.Danger  => " badge--danger",
+                BadgeVariant.Info    => " badge--info",
+                _                    => " badge--neutral",
+            });
+            sb.Append(Appearance switch
+            {
+                BadgeAppearance.Solid   => " badge--solid",
+                BadgeAppearance.Outline => " badge--outline",
+                _                       => " badge--soft",
+            });
+            if (Size == BadgeSize.Sm) sb.Append(" badge--sm");
+            return sb.ToString();
+        }
+    }
+}

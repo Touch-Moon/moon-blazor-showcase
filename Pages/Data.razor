@@ -1,0 +1,105 @@
+@page "/data"
+@using moon_blazor_showcase.Components
+@using moon_blazor_showcase.Services
+@inject HttpClient Http
+
+<PageTitle>Data · moon-blazor-showcase</PageTitle>
+
+<article class="data-page">
+    <h1 class="data-page__heading">Data</h1>
+    <p class="data-page__lead">
+        Users fetched live from the
+        <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noreferrer noopener">JSONPlaceholder</a>
+        public REST API.
+    </p>
+
+    @* Polite live region — state transitions announced to screen readers without interrupting *@
+    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">@_liveMessage</div>
+
+    @if (_loading)
+    {
+        <div class="data-page__state" aria-busy="true">
+            <span class="data-page__spinner" aria-hidden="true"></span>
+            <p class="data-page__state-text">Loading users…</p>
+        </div>
+    }
+    else if (_errorMessage is not null)
+    {
+        <div class="data-page__state data-page__state--error" role="alert">
+            <p class="data-page__error-text">@_errorMessage</p>
+            <button class="data-page__retry" type="button" @onclick="LoadAsync">
+                Retry
+            </button>
+        </div>
+    }
+    else
+    {
+        <DataGrid TItem="User"
+                  Items="_users"
+                  Columns="_columns"
+                  Caption="Users from JSONPlaceholder"
+                  Striped="true">
+            <EmptyContent>
+                <p class="data-page__empty">No users returned by the API.</p>
+            </EmptyContent>
+        </DataGrid>
+    }
+</article>
+
+@code {
+    private ApiClient? _client;
+    private IReadOnlyList<User>? _users;
+    private bool _loading;
+    private string? _errorMessage;
+    private string _liveMessage = "";
+
+    private IReadOnlyList<DataGridColumn<User>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _client = new ApiClient(Http);
+        _columns =
+        [
+            new DataGridColumn<User> { Header = "ID",       CellText = u => u.Id.ToString(), Width = "3.5rem" },
+            new DataGridColumn<User> { Header = "Name",     CellText = u => u.Name,          IsRowHeader = true },
+            new DataGridColumn<User> { Header = "Username", CellText = u => u.Username },
+            new DataGridColumn<User> { Header = "Email",    CellText = u => u.Email },
+            new DataGridColumn<User> { Header = "Phone",    CellText = u => u.Phone },
+            new DataGridColumn<User> { Header = "Website",  CellText = u => u.Website },
+            new DataGridColumn<User> { Header = "Company",  CellText = u => u.Company.Name },
+            new DataGridColumn<User> { Header = "City",     CellText = u => u.Address.City },
+        ];
+    }
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _errorMessage = null;
+        _liveMessage = "Loading users…";
+        StateHasChanged();
+
+        try
+        {
+            _users = await _client!.GetUsersAsync();
+            _liveMessage = _users.Count == 0
+                ? "No users found."
+                : $"{_users.Count} users loaded.";
+        }
+        catch (HttpRequestException ex)
+        {
+            _errorMessage = $"Network error — {ex.Message}";
+            _liveMessage = "Error loading users. A retry button is available.";
+        }
+        catch (Exception)
+        {
+            _errorMessage = "An unexpected error occurred. Please try again.";
+            _liveMessage = "Error loading users. A retry button is available.";
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

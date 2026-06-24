@@ -1,0 +1,111 @@
+/* =========================================================
+   es-small-cards
+   ========================================================= */
+
+.es-small-cards {
+    padding-bottom: 5rem;
+    background-color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .es-small-cards {
+        padding-bottom: 8rem;
+    }
+}
+
+/* inner — container mixin */
+.es-small-cards__inner {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .es-small-cards__inner {
+        padding-inline: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .es-small-cards__inner {
+        padding-inline: 5rem;
+    }
+}
+
+/* list */
+.es-small-cards__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .es-small-cards__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .es-small-cards__list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* item */
+.es-small-cards__item {
+    display: block;
+    text-decoration: none;
+}
+
+.es-small-cards__item:hover .es-small-cards__title {
+    color: #000000;
+}
+
+.es-small-cards__item:hover .es-small-cards__thumb img {
+    transform: scale(1.05);
+}
+
+.es-small-cards__item:hover .es-small-cards__arrow {
+    transform: translateX(0.25rem);
+}
+
+/* thumb */
+.es-small-cards__thumb {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.es-small-cards__thumb img {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* title */
+.es-small-cards__title {
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #141414;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+/* arrow */
+.es-small-cards__arrow {
+    font-size: 0.875rem;
+    transition: transform 0.3s ease;
+}
+
+/* desc */
+.es-small-cards__desc {
+    margin-top: 0.5rem;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.6;
+}

@@ -1,0 +1,25 @@
+YAML validation needs approval to run, but I'm confident in the structure. All three files are written. Here's a summary.
+
+## Done — three files created, nothing else touched
+
+### `.github/workflows/deploy.yml`
+Build-and-deploy to GitHub Pages on push to `main` (+ manual `workflow_dispatch`):
+- **Two jobs** (`build` → `deploy`) using the modern Pages flow: `upload-pages-artifact@v3` + `deploy-pages@v4`, with least-privilege `pages: write` / `id-token: write` and a `pages` concurrency group (no cancel-in-progress, so a deploy can't be left half-published).
+- Sets up **.NET 8**, restores, `dotnet publish -c Release` (which also runs the SassCompiler → `tokens.css`), output at `build_output/wwwroot`.
+- **Rewrites `<base href>`** from `/` → `/moon-blazor-showcase/` in **both** `index.html` and the SPA `404.html` (the repo notes they're byte-for-byte copies and both must be patched), then greps to log the result.
+- Re-asserts `.nojekyll` so Pages doesn't strip Blazor's `_framework/`.
+- `BASE_HREF` is a single env var so a rename only changes one place.
+
+### `README.md`
+- States plainly it's a **self-initiated hands-on proof**, with an honesty note up top and a closing scope section — explicitly **no claim of proven production .NET**, Earth Strong labelled a concept rebuild.
+- **JD requirement → evidence** table (15 rows) mapping each generic .NET front-end ask to real files, plus an explicit "**not** evidenced here" list (no tests/auth/server/DB) so the table can't be over-read.
+- **Architecture notes**: WASM-vs-Server rationale (static GitHub Pages hosting, trade-offs), the token system, scoped CSS/BEM, the REST data flow with loading/error/empty states, and the deploy pipeline.
+- Live URL, project-layout tree, run-locally steps, and a **screenshots placeholder** table.
+
+### `ACCESSIBILITY.md`
+- WCAG **2.2 AA** checklist organized by **POUR** (Perceivable / Operable / Understandable / Robust), each item tied to concrete repo behavior (skip link, `FocusOnNavigate`, token contrast, reduced motion, etc.).
+- **Per-component** table (Button, Input, Badge, Card, DataGrid, Modal) distilling each one's a11y contract, a **per-page** checklist, five **verification passes**, and a **Definition of done** gate.
+
+Both Markdown files cross-link to each other and to `COMPONENT-CONTRACT.md`, and all three carry the honesty guard you asked for.
+
+One thing to verify on your side when you push: in the repo's **Settings → Pages**, set **Source = GitHub Actions** (not "Deploy from a branch") — the `deploy-pages` action requires that mode.

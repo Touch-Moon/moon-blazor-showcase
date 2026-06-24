@@ -1,0 +1,24 @@
+The build needs approval from you — please allow it so I can confirm the output is clean.
+
+While you do that, here's a summary of what was delivered:
+
+---
+
+**Button** (`Shared/Components/Button/`)
+- All 3 variants (`Primary`/`Secondary`/`Ghost`), 2 sizes (`Sm`/`Md`), 3 type values
+- `Loading` sets `aria-busy="true"`, renders an animated `.btn__spinner` (`aria-hidden`), and applies `disabled` to block interaction; `pointer-events: none` on `:disabled` keeps hover styles clean
+- `@keyframes btn-spin` named uniquely to avoid global collision
+- `@attributes` splatted before explicit attrs so our `class`/`type`/`disabled`/`aria-busy` always win
+
+**Input** (`Shared/Components/Input/`)
+- Stable auto-generated ID via `Guid.NewGuid().ToString("N")[..8]` initialized once as a readonly field
+- `aria-describedby` only references IDs of elements that are actually in the DOM (HelpId when HelpText present; ErrorId only when both `Invalid` and `ErrorText` are set)
+- Error container uses `role="alert"` for live announcement
+- Invalid focus ring uses `color-mix(in srgb, var(--color-danger) 20%, transparent)` — no hard-coded color
+- `outline: none` on focused input replaced with token-based `border-color + box-shadow`
+
+**Badge** (`Shared/Components/Badge/`)
+- CSS custom properties (`--badge-fg`, `--badge-bg-soft`, `--badge-bg-solid`, `--badge-fg-solid`) set per variant class, consumed by appearance classes — avoids 18 separate rules
+- Brand Solid correctly uses `--color-primary`/`--color-on-primary`; all other Solid variants use `--color-text-inverse`
+- Dot is `0.5em` × `0.5em` (proportional to `--font-size-xs`) with `aria-hidden="true"`
+- Static, no interactive states or focus ring

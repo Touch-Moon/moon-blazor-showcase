@@ -1,0 +1,98 @@
+.es-manifesto {
+  padding-block: 5rem;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .es-manifesto {
+    padding-block: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .es-manifesto {
+    padding-block: 10rem;
+  }
+}
+
+.es-manifesto__inner {
+  max-width: 1920px;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .es-manifesto__inner {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .es-manifesto__inner {
+    padding-inline: 5rem;
+  }
+}
+
+.es-manifesto__text-wrap {
+  max-width: 64rem;
+}
+
+.es-manifesto__line {
+  margin-bottom: 0.25rem;
+}
+
+.es-manifesto__line-text {
+  display: block;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  color: #141414;
+  line-height: 1.25;
+  font-size: clamp(1.875rem, 5vw, 4.5rem);
+}
+
+.es-manifesto__sub {
+  margin-top: 2.5rem;
+  max-width: 42rem;
+}
+
+.es-manifesto__sub-text {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .es-manifesto__sub-text {
+    font-size: 1.125rem;
+  }
+}
+
+.es-manifesto__cta {
+  margin-top: 2.5rem;
+}
+
+.es-manifesto__cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border: 1px solid #141414;
+  color: #141414;
+  text-decoration: none;
+}
+
+.es-manifesto__cta-link:hover {
+  background-color: #141414;
+  color: #ffffff;
+}

@@ -1,0 +1,208 @@
+/* =========================================================
+   Earth Strong Canada — Hero Section
+   Converted from HeroSlider.tsx + _home.scss + _components.scss
+   GSAP replaced with CSS-only static display (slide 1 visible)
+   ========================================================= */
+
+/* --- Keyframes --- */
+
+@keyframes es-hero-slideshow {
+    0%, 26%  { opacity: 1; z-index: 2; }
+    33%, 100% { opacity: 0; z-index: 1; }
+}
+
+@keyframes es-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes es-scroll-arrow {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(6px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes es-dot-fill {
+    0%   { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+/* --- Hero section --- */
+
+.es-hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #141414;
+}
+
+/* --- Slide media --- */
+
+.es-hero__media {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Slide 1: visible by default (static, no animation) */
+.es-hero__media--0 {
+    opacity: 1;
+    z-index: 2;
+}
+
+.es-hero__media img {
+    object-fit: cover;
+}
+
+/* --- Overlay --- */
+
+.es-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(0,0,0,0.52) 0%, transparent 28%),
+        linear-gradient(to top, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* --- Slide content --- */
+
+.es-hero__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 40px 110px;
+    z-index: 20;
+}
+
+.es-hero__content-inner {
+    max-width: 56rem;
+}
+
+/* --- Subtitle --- */
+
+.es-hero__subtitle {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #d1d5db;
+    margin-bottom: 1rem;
+}
+
+/* --- Title --- */
+
+.es-hero__title {
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 300;
+    color: #ffffff;
+    line-height: 0.95;
+    font-size: clamp(2.25rem, 7.5vw, 7.5rem);
+}
+
+/* --- Title words --- */
+
+.es-hero__word {
+    display: inline-block;
+    margin-right: 0.25em;
+    will-change: opacity, transform;
+}
+
+/* --- Dots --- */
+
+.es-hero__dots {
+    position: absolute;
+    bottom: 36px;
+    left: 40px;
+    z-index: 20;
+}
+
+.es-hero__dots-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.es-hero__dot {
+    width: 10px;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.es-hero__dot--active {
+    width: 48px;
+}
+
+.es-hero__dot-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.es-hero__dot-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* First dot fill is fully visible (active slide) */
+.es-hero__dot-fill--active {
+    transform: scaleX(1);
+}
+
+/* --- Scroll badge container --- */
+
+.es-hero__badge {
+    position: absolute;
+    bottom: 36px;
+    right: 40px;
+    z-index: 20;
+}
+
+/* --- Scroll badge component --- */
+
+.es-scroll-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 106px;
+    height: 106px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.es-scroll-badge__svg {
+    position: absolute;
+    inset: 0;
+    animation: es-spin 20s linear infinite;
+}
+
+.es-scroll-badge__arrow {
+    position: relative;
+    z-index: 10;
+    color: #ea5b0c;
+    font-size: 1.25rem;
+    animation: es-scroll-arrow 1.6s ease-in-out infinite;
+}

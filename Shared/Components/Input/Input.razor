@@ -1,0 +1,131 @@
+@namespace moon_blazor_showcase.Components
+
+<div class="@FieldClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="field__label" for="@ResolvedId">@Label</label>
+    }
+
+    <div class="field__control">
+        <input @attributes="AdditionalAttributes"
+               class="@InputClass"
+               id="@ResolvedId"
+               type="@TypeString"
+               value="@Value"
+               placeholder="@Placeholder"
+               disabled="@Disabled"
+               readonly="@Readonly"
+               required="@Required"
+               aria-required="@(Required ? "true" : null)"
+               aria-invalid="@(Invalid ? "true" : null)"
+               aria-describedby="@DescribedBy"
+               @oninput="HandleInput" />
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <span class="field__help" id="@HelpId">@HelpText</span>
+    }
+
+    @if (Invalid && !string.IsNullOrEmpty(ErrorText))
+    {
+        <span class="field__error" id="@ErrorId" role="alert">@ErrorText</span>
+    }
+</div>
+
+@code {
+    /// <summary>HTML input type options.</summary>
+    public enum InputType { Text, Email, Password, Search, Tel, Url, Number }
+
+    /// <summary>Control size scale.</summary>
+    public enum InputSize { Sm, Md }
+
+    private readonly string _uid = Guid.NewGuid().ToString("N")[..8];
+
+    /// <summary>Bound value; supports @bind-Value.</summary>
+    [Parameter] public string? Value { get; set; }
+
+    /// <summary>Change callback for two-way binding.</summary>
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+
+    /// <summary>Visible label text linked to the input via for/id.</summary>
+    [Parameter] public string? Label { get; set; }
+
+    /// <summary>Maps to the HTML input type attribute. Default: Text.</summary>
+    [Parameter] public InputType Type { get; set; } = InputType.Text;
+
+    /// <summary>Placeholder text. Never use as the only label.</summary>
+    [Parameter] public string? Placeholder { get; set; }
+
+    /// <summary>Control size. Default: Md.</summary>
+    [Parameter] public InputSize Size { get; set; } = InputSize.Md;
+
+    /// <summary>Disables the input.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Makes the input read-only.</summary>
+    [Parameter] public bool Readonly { get; set; }
+
+    /// <summary>Sets required and aria-required="true".</summary>
+    [Parameter] public bool Required { get; set; }
+
+    /// <summary>Error state; renders aria-invalid and applies error styling.</summary>
+    [Parameter] public bool Invalid { get; set; }
+
+    /// <summary>Hint text; linked via aria-describedby.</summary>
+    [Parameter] public string? HelpText { get; set; }
+
+    /// <summary>Error message shown when Invalid; announced via role="alert".</summary>
+    [Parameter] public string? ErrorText { get; set; }
+
+    /// <summary>Input element id; auto-generated when null.</summary>
+    [Parameter] public string? Id { get; set; }
+
+    /// <summary>Pass-through attributes applied to the root input element (data-*, aria-*, etc.).</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ResolvedId  => Id ?? $"field-{_uid}";
+    private string HelpId      => $"{ResolvedId}-help";
+    private string ErrorId     => $"{ResolvedId}-err";
+
+    private string TypeString => Type switch
+    {
+        InputType.Email    => "email",
+        InputType.Password => "password",
+        InputType.Search   => "search",
+        InputType.Tel      => "tel",
+        InputType.Url      => "url",
+        InputType.Number   => "number",
+        _                  => "text",
+    };
+
+    private string FieldClass
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("field");
+            if (Invalid)  sb.Append(" field--invalid");
+            if (Disabled) sb.Append(" field--disabled");
+            return sb.ToString();
+        }
+    }
+
+    private string InputClass => Size == InputSize.Sm
+        ? "field__input field__input--sm"
+        : "field__input";
+
+    private string? DescribedBy
+    {
+        get
+        {
+            var ids = new System.Collections.Generic.List<string>(2);
+            if (!string.IsNullOrEmpty(HelpText))              ids.Add(HelpId);
+            if (Invalid && !string.IsNullOrEmpty(ErrorText))  ids.Add(ErrorId);
+            return ids.Count > 0 ? string.Join(" ", ids) : null;
+        }
+    }
+
+    private async Task HandleInput(ChangeEventArgs e) =>
+        await ValueChanged.InvokeAsync(e.Value?.ToString());
+}

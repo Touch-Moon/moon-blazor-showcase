@@ -1,0 +1,98 @@
+/* ============================================================
+   Per-variant design tokens — consumed by appearance classes below.
+   All on the same element, so later source order wins for overrides.
+   ============================================================ */
+
+.badge {
+    /* Neutral defaults */
+    --badge-fg:       var(--color-neutral-700);
+    --badge-bg-soft:  var(--color-neutral-100);
+    --badge-bg-solid: var(--color-neutral-700);
+    --badge-fg-solid: var(--color-text-inverse);
+}
+
+.badge--brand {
+    --badge-fg:       var(--color-brand-700);
+    --badge-bg-soft:  var(--color-brand-50);
+    --badge-bg-solid: var(--color-primary);
+    --badge-fg-solid: var(--color-on-primary);
+}
+
+.badge--success {
+    --badge-fg:       var(--color-success);
+    --badge-bg-soft:  var(--color-success-soft);
+    --badge-bg-solid: var(--color-success);
+}
+
+.badge--warning {
+    --badge-fg:       var(--color-warning);
+    --badge-bg-soft:  var(--color-warning-soft);
+    --badge-bg-solid: var(--color-warning);
+}
+
+.badge--danger {
+    --badge-fg:       var(--color-danger);
+    --badge-bg-soft:  var(--color-danger-soft);
+    --badge-bg-solid: var(--color-danger);
+}
+
+.badge--info {
+    --badge-fg:       var(--color-info);
+    --badge-bg-soft:  var(--color-info-soft);
+    --badge-bg-solid: var(--color-info);
+}
+
+/* ============================================================
+   Base shape & typography
+   ============================================================ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    font-family: inherit;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ── Size ───────────────────────────────────────────────── */
+
+.badge--sm {
+    padding: 0 var(--space-1);
+}
+
+/* ============================================================
+   Appearances
+   ============================================================ */
+
+.badge--soft {
+    background-color: var(--badge-bg-soft);
+    color: var(--badge-fg);
+}
+
+.badge--solid {
+    background-color: var(--badge-bg-solid);
+    color: var(--badge-fg-solid);
+}
+
+.badge--outline {
+    background-color: transparent;
+    color: var(--badge-fg);
+    border-color: var(--badge-fg);
+}
+
+/* ── Dot ────────────────────────────────────────────────── */
+
+.badge__dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+}

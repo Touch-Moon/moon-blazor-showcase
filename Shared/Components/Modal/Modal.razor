@@ -1,0 +1,205 @@
+@namespace moon_blazor_showcase.Components
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@*
+    Focus management approach:
+    - On open: saves previously focused element, locks body scroll, adds a synchronous
+      keydown listener on the dialog for Tab trapping, then focuses the first focusable
+      child (or the dialog itself as fallback).
+    - On close: removes the Tab listener, unlocks body scroll, restores saved focus.
+    All three operations are registered once under window.__mm via eval; the guard
+    prevents double-registration across component re-renders.
+
+    Background inert: The dialog is only rendered when Open is true (not in DOM
+    otherwise), so AT sees only dialog content while open. Body scroll is locked via
+    overflow:hidden on document.body.
+*@
+
+<div class="modal-backdrop @(Open ? "modal-backdrop--open" : "")"
+     @onclick="HandleBackdropClick"
+     @onkeydown="HandleKeyDown">
+    @if (Open)
+    {
+        <div @attributes="AdditionalAttributes"
+             class="modal modal--@_sizeClass"
+             id="@_dialogId"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="@(Title != null ? _titleId : null)"
+             aria-label="@(Title == null ? "Dialog" : null)"
+             tabindex="-1"
+             @onclick:stopPropagation="true"
+             @ref="_dialogRef">
+
+            @if (Title != null || ShowCloseButton)
+            {
+                <div class="modal__header">
+                    @if (Title != null)
+                    {
+                        <h2 class="modal__title" id="@_titleId">@Title</h2>
+                    }
+                    @if (ShowCloseButton)
+                    {
+                        <button class="modal__close"
+                                type="button"
+                                aria-label="Close"
+                                @onclick="CloseAsync"
+                                @onclick:stopPropagation="true">
+                            <span aria-hidden="true">&#x2715;</span>
+                        </button>
+                    }
+                </div>
+            }
+
+            @if (ChildContent != null)
+            {
+                <div class="modal__body">@ChildContent</div>
+            }
+
+            @if (Footer != null)
+            {
+                <div class="modal__footer">@Footer</div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>Dialog width preset.</summary>
+    public enum ModalSize { Sm, Md, Lg }
+
+    /// <summary>Controls visibility. Use @bind-Open for two-way binding.</summary>
+    [Parameter] public bool Open { get; set; }
+
+    /// <summary>Change callback enabling @bind-Open.</summary>
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+
+    /// <summary>Dialog title text. Supplies aria-labelledby; omit to fall back to aria-label="Dialog".</summary>
+    [Parameter] public string? Title { get; set; }
+
+    /// <summary>Dialog width preset. Default: Md.</summary>
+    [Parameter] public ModalSize Size { get; set; } = ModalSize.Md;
+
+    /// <summary>Show the ✕ close button in the header. Default: true.</summary>
+    [Parameter] public bool ShowCloseButton { get; set; } = true;
+
+    /// <summary>Clicking the backdrop scrim closes the dialog. Default: true.</summary>
+    [Parameter] public bool CloseOnBackdrop { get; set; } = true;
+
+    /// <summary>Pressing Escape closes the dialog. Default: true.</summary>
+    [Parameter] public bool CloseOnEsc { get; set; } = true;
+
+    /// <summary>Dialog body content.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Footer action slot.</summary>
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    /// <summary>Raised after the dialog closes.</summary>
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    /// <summary>Pass-through attributes applied to the dialog element (id, data-*, aria-describedby, etc.).</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _dialogRef;
+    private bool _prevOpen;
+    private bool _helpersReady;
+    private readonly string _dialogId = $"modal-dialog-{Guid.NewGuid():N}";
+    private readonly string _titleId  = $"modal-title-{Guid.NewGuid():N}";
+
+    private string _sizeClass => Size switch
+    {
+        ModalSize.Sm => "sm",
+        ModalSize.Lg => "lg",
+        _            => "md",
+    };
+
+    // JS helpers registered once per page load under window.__mm.
+    // Tabindex selector omits -1 so natural tab order is preserved inside the trap.
+    private const string _helperInit =
+        "if(!window.__mm){window.__mm={" +
+        "_prev:null,_tabH:null," +
+        "saveFocus:()=>{window.__mm._prev=document.activeElement}," +
+        "restoreFocus:()=>{window.__mm._prev?.focus();window.__mm._prev=null}," +
+        "lock:()=>{document.body.style.overflow='hidden'}," +
+        "unlock:()=>{document.body.style.overflow=''}," +
+        "focusFirst:(id)=>{" +
+            "const el=document.getElementById(id);" +
+            "const q='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])';" +
+            "const f=el?.querySelector(q);" +
+            "(f||el)?.focus()}," +
+        "addTrap:(id)=>{" +
+            "const el=document.getElementById(id);" +
+            "window.__mm._tabH=(e)=>{" +
+                "if(e.key!=='Tab')return;" +
+                "const q='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex=\"-1\"])';" +
+                "const ns=[...(el?.querySelectorAll(q)??[])];" +
+                "if(!ns.length){e.preventDefault();return;}" +
+                "if(e.shiftKey&&document.activeElement===ns[0]){ns[ns.length-1].focus();e.preventDefault();}" +
+                "else if(!e.shiftKey&&document.activeElement===ns[ns.length-1]){ns[0].focus();e.preventDefault();}" +
+            "};" +
+            "el?.addEventListener('keydown',window.__mm._tabH)}," +
+        "removeTrap:(id)=>{" +
+            "const el=document.getElementById(id);" +
+            "if(window.__mm._tabH){el?.removeEventListener('keydown',window.__mm._tabH);window.__mm._tabH=null}}" +
+        "}}";
+
+    private async Task EnsureHelpersAsync()
+    {
+        if (_helpersReady) return;
+        await JS.InvokeVoidAsync("eval", _helperInit);
+        _helpersReady = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Open && !_prevOpen)
+        {
+            _prevOpen = true;
+            await EnsureHelpersAsync();
+            await JS.InvokeVoidAsync("__mm.saveFocus");
+            await JS.InvokeVoidAsync("__mm.lock");
+            await JS.InvokeVoidAsync("__mm.addTrap", _dialogId);
+            await JS.InvokeVoidAsync("__mm.focusFirst", _dialogId);
+        }
+        else if (!Open && _prevOpen)
+        {
+            _prevOpen = false;
+            await EnsureHelpersAsync();
+            await JS.InvokeVoidAsync("__mm.removeTrap", _dialogId);
+            await JS.InvokeVoidAsync("__mm.unlock");
+            await JS.InvokeVoidAsync("__mm.restoreFocus");
+        }
+    }
+
+    private async Task CloseAsync()
+    {
+        await OpenChanged.InvokeAsync(false);
+        await OnClose.InvokeAsync();
+    }
+
+    private async Task HandleBackdropClick()
+    {
+        if (Open && CloseOnBackdrop)
+            await CloseAsync();
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (!Open) return;
+        if (e.Key == "Escape" && CloseOnEsc)
+            await CloseAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_prevOpen && _helpersReady)
+        {
+            await JS.InvokeVoidAsync("__mm.removeTrap", _dialogId);
+            await JS.InvokeVoidAsync("__mm.unlock");
+            await JS.InvokeVoidAsync("__mm.restoreFocus");
+        }
+    }
+}

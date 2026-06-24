@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- RootNamespace must be a valid C# identifier (no hyphens). -->
+    <RootNamespace>moon_blazor_showcase</RootNamespace>
+    <!-- Assembly name drives the scoped-CSS bundle filename referenced in
+         index.html: "moon-blazor-showcase.styles.css". -->
+    <AssemblyName>moon-blazor-showcase</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exclude agent-generated fragment files from Razor compilation -->
+    <Content Remove="_fragments/**" />
+    <None Include="_fragments/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.*" PrivateAssets="all" />
+    <!-- Compiles wwwroot/css/tokens.scss -> tokens.css on build & publish, no Node.
+         Configured by sasscompiler.json (Blazor WASM requires that file, not
+         appsettings.json). -->
+    <PackageReference Include="AspNetCore.SassCompiler" Version="1.86.2" />
+  </ItemGroup>
+
+</Project>

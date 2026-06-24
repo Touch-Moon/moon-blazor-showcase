@@ -1,0 +1,90 @@
+<svg viewBox="0 0 720 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aerial illustration of Canadian prairie farmland showing precision crop rows and healthy green fields">
+  <title>Prairie farmland — aerial illustration</title>
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8f8"/>
+      <stop offset="100%" stop-color="#eef6ee"/>
+    </linearGradient>
+    <linearGradient id="g-near-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dbd81"/>
+      <stop offset="100%" stop-color="#4f9e55"/>
+    </linearGradient>
+    <linearGradient id="g-near-r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f9e55"/>
+      <stop offset="100%" stop-color="#2f7d36"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="720" height="480" fill="url(#g-sky)"/>
+
+  <!-- Sun -->
+  <circle cx="596" cy="84" r="48" fill="#eef6ee" opacity="0.9"/>
+  <circle cx="596" cy="84" r="34" fill="#d6ebd7" opacity="0.95"/>
+
+  <!-- Far horizon hills -->
+  <path d="M0,192 C80,174 160,188 240,180 C320,172 400,186 480,178 C560,170 640,182 720,172 L720,244 L0,244 Z" fill="#d6ebd7"/>
+
+  <!-- Mid distance field -->
+  <path d="M0,244 C120,236 240,248 360,240 C480,232 600,246 720,238 L720,344 L0,344 Z" fill="#aed7b0"/>
+
+  <!-- Near field left -->
+  <path d="M0,344 L350,338 L350,480 L0,480 Z" fill="url(#g-near-l)"/>
+
+  <!-- Near field right -->
+  <path d="M350,338 L720,344 L720,480 L350,480 Z" fill="url(#g-near-r)"/>
+
+  <!-- Central farm road / track -->
+  <path d="M342,340 C345,392 344,438 340,480 L372,480 C368,438 367,392 370,340 Z" fill="#d6ebd7" opacity="0.65"/>
+
+  <!-- Mid field crop rows (subtle) -->
+  <g stroke="#7dbd81" stroke-width="1" opacity="0.55" fill="none">
+    <line x1="0" y1="260" x2="720" y2="260"/>
+    <line x1="0" y1="276" x2="720" y2="276"/>
+    <line x1="0" y1="292" x2="720" y2="292"/>
+    <line x1="0" y1="308" x2="720" y2="308"/>
+    <line x1="0" y1="324" x2="720" y2="324"/>
+  </g>
+
+  <!-- Near left crop rows -->
+  <g stroke="#4f9e55" stroke-width="1.5" opacity="0.32" fill="none">
+    <line x1="0" y1="364" x2="342" y2="364"/>
+    <line x1="0" y1="386" x2="342" y2="386"/>
+    <line x1="0" y1="408" x2="342" y2="408"/>
+    <line x1="0" y1="430" x2="342" y2="430"/>
+    <line x1="0" y1="452" x2="342" y2="452"/>
+    <line x1="0" y1="470" x2="342" y2="470"/>
+  </g>
+
+  <!-- Near right crop rows -->
+  <g stroke="#2f7d36" stroke-width="1.5" opacity="0.28" fill="none">
+    <line x1="372" y1="364" x2="720" y2="364"/>
+    <line x1="372" y1="386" x2="720" y2="386"/>
+    <line x1="372" y1="408" x2="720" y2="408"/>
+    <line x1="372" y1="430" x2="720" y2="430"/>
+    <line x1="372" y1="452" x2="720" y2="452"/>
+    <line x1="372" y1="470" x2="720" y2="470"/>
+  </g>
+
+  <!-- Tree cluster left horizon -->
+  <g fill="#aed7b0" opacity="0.9">
+    <circle cx="58" cy="178" r="11"/>
+    <circle cx="72" cy="174" r="9"/>
+    <circle cx="46" cy="176" r="8"/>
+    <circle cx="85" cy="177" r="7"/>
+  </g>
+
+  <!-- Tree cluster right horizon -->
+  <g fill="#7dbd81" opacity="0.9">
+    <circle cx="526" cy="175" r="12"/>
+    <circle cx="541" cy="171" r="10"/>
+    <circle cx="513" cy="173" r="9"/>
+    <circle cx="556" cy="174" r="9"/>
+    <circle cx="568" cy="172" r="8"/>
+  </g>
+
+  <!-- Grain bin silhouette -->
+  <rect x="148" y="161" width="20" height="30" rx="1" fill="#d6ebd7" opacity="0.75"/>
+  <path d="M145,162 L158,151 L172,162 Z" fill="#d6ebd7" opacity="0.75"/>
+  <rect x="154" y="174" width="9" height="17" rx="1" fill="#aed7b0" opacity="0.6"/>
+</svg>

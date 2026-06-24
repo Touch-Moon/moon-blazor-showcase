@@ -1,0 +1,87 @@
+<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yield Complex product illustration showing wheat stalks with grain heads">
+  <title>Yield Complex — wheat stalk illustration</title>
+  <defs>
+    <linearGradient id="yc-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6ebd7"/>
+      <stop offset="100%" stop-color="#eef6ee"/>
+    </linearGradient>
+    <linearGradient id="yc-grain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4f9e55"/>
+      <stop offset="100%" stop-color="#2f7d36"/>
+    </linearGradient>
+    <linearGradient id="yc-kernel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dbd81"/>
+      <stop offset="100%" stop-color="#4f9e55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="280" fill="url(#yc-bg)"/>
+
+  <!-- Ground line -->
+  <rect x="0" y="248" width="400" height="32" fill="#aed7b0" opacity="0.5"/>
+  <path d="M0,248 C50,244 100,250 150,246 C200,242 250,248 300,244 C350,240 380,246 400,244 L400,252 L0,252 Z" fill="#4f9e55" opacity="0.6"/>
+
+  <!-- Left stalk -->
+  <path d="M138,248 C136,220 133,190 130,156 C128,130 126,108 122,80" stroke="#2f7d36" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Left stalk node leaf -->
+  <path d="M130,168 C116,160 100,148 96,132 C110,130 122,144 130,168 Z" fill="#4f9e55" opacity="0.85"/>
+
+  <!-- Center stalk (tallest) -->
+  <path d="M200,248 C200,218 198,184 196,152 C194,124 193,100 192,64" stroke="#246a2b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- Center node leaf right -->
+  <path d="M196,176 C212,166 228,152 232,136 C218,132 206,148 196,176 Z" fill="#4f9e55" opacity="0.85"/>
+  <!-- Center node leaf left -->
+  <path d="M196,140 C180,130 164,116 160,100 C176,96 188,112 196,140 Z" fill="#4f9e55" opacity="0.85"/>
+
+  <!-- Right stalk -->
+  <path d="M262,248 C262,220 264,190 266,158 C268,130 270,108 274,84" stroke="#2f7d36" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Right stalk node leaf -->
+  <path d="M266,170 C280,160 296,148 300,132 C286,128 274,144 266,170 Z" fill="#4f9e55" opacity="0.85"/>
+
+  <!-- Wheat head — center (tall) -->
+  <g transform="translate(192, 64)">
+    <!-- Rachis -->
+    <line x1="0" y1="0" x2="0" y2="52" stroke="#1d5523" stroke-width="2" fill="none"/>
+    <!-- Kernels (spikelets) -->
+    <ellipse cx="-7" cy="8" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(-20 -7 8)"/>
+    <ellipse cx="7" cy="8" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(20 7 8)"/>
+    <ellipse cx="-7" cy="22" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(-20 -7 22)"/>
+    <ellipse cx="7" cy="22" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(20 7 22)"/>
+    <ellipse cx="-7" cy="36" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(-20 -7 36)"/>
+    <ellipse cx="7" cy="36" rx="5" ry="7" fill="url(#yc-kernel)" transform="rotate(20 7 36)"/>
+    <ellipse cx="0" cy="48" rx="4" ry="6" fill="url(#yc-kernel)"/>
+    <!-- Awns -->
+    <line x1="-7" y1="4" x2="-18" y2="-12" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="7" y1="4" x2="18" y2="-12" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="-7" y1="18" x2="-18" y2="4" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="7" y1="18" x2="18" y2="4" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="-7" y1="32" x2="-18" y2="18" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="7" y1="32" x2="18" y2="18" stroke="#1d5523" stroke-width="1" stroke-linecap="round"/>
+    <line x1="0" y1="-2" x2="0" y2="-18" stroke="#1d5523" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wheat head — left stalk -->
+  <g transform="translate(120, 78) rotate(-8)">
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#1d5523" stroke-width="1.5" fill="none"/>
+    <ellipse cx="-6" cy="8" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 8)"/>
+    <ellipse cx="6" cy="8" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 8)"/>
+    <ellipse cx="-6" cy="20" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 20)"/>
+    <ellipse cx="6" cy="20" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 20)"/>
+    <ellipse cx="-6" cy="32" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 32)"/>
+    <ellipse cx="6" cy="32" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 32)"/>
+    <line x1="0" y1="-2" x2="0" y2="-14" stroke="#1d5523" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wheat head — right stalk -->
+  <g transform="translate(276, 82) rotate(10)">
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#1d5523" stroke-width="1.5" fill="none"/>
+    <ellipse cx="-6" cy="8" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 8)"/>
+    <ellipse cx="6" cy="8" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 8)"/>
+    <ellipse cx="-6" cy="20" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 20)"/>
+    <ellipse cx="6" cy="20" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 20)"/>
+    <ellipse cx="-6" cy="32" rx="4" ry="6" fill="#7dbd81" transform="rotate(-18 -6 32)"/>
+    <ellipse cx="6" cy="32" rx="4" ry="6" fill="#7dbd81" transform="rotate(18 6 32)"/>
+    <line x1="0" y1="-2" x2="0" y2="-14" stroke="#1d5523" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>

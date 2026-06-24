@@ -1,0 +1,152 @@
+@namespace moon_blazor_showcase.Components
+@typeparam TItem
+
+<div class="@_regionClass"
+     role="region"
+     aria-label="@(Caption ?? "Data table")"
+     tabindex="0"
+     @attributes="AdditionalAttributes">
+    <table class="grid__table">
+        <caption class="@(CaptionHidden ? "grid__caption visually-hidden" : "grid__caption")">
+            @(Caption ?? "Table")
+        </caption>
+        <thead class="grid__head">
+            <tr class="grid__row">
+                @foreach (var col in Columns)
+                {
+                    <th class="@HeaderCellClass(col)"
+                        scope="col"
+                        style="@(col.Width != null ? "width:" + col.Width : null)">
+                        @col.Header
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (_hasRows)
+            {
+                @foreach (var item in Items!)
+                {
+                    <tr class="grid__row" @key="GetKey(item)">
+                        @foreach (var col in Columns)
+                        {
+                            if (col.IsRowHeader)
+                            {
+                                <th class="@BodyCellClass(col)" scope="row">
+                                    @if (col.Cell != null)
+                                    {
+                                        @col.Cell(item)
+                                    }
+                                    else
+                                    {
+                                        @col.CellText?.Invoke(item)
+                                    }
+                                </th>
+                            }
+                            else
+                            {
+                                <td class="@BodyCellClass(col)">
+                                    @if (col.Cell != null)
+                                    {
+                                        @col.Cell(item)
+                                    }
+                                    else
+                                    {
+                                        @col.CellText?.Invoke(item)
+                                    }
+                                </td>
+                            }
+                        }
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr class="grid__row">
+                    <td class="grid__empty" colspan="@Columns.Count">
+                        @if (EmptyContent != null)
+                        {
+                            @EmptyContent
+                        }
+                        else
+                        {
+                            <span class="grid__empty-text">No data</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    // DataGridColumn<TItem> and ColumnAlign are top-level types in
+    // moon_blazor_showcase.Components (see DataGridColumn.cs) so consumers can
+    // write IReadOnlyList<DataGridColumn<TItem>> exactly as COMPONENT-CONTRACT.md §6
+    // specifies, rather than a nested DataGrid<TItem>.DataGridColumn.
+
+    /// <summary>Row data. Null or empty shows EmptyContent.</summary>
+    [Parameter] public IReadOnlyList<TItem>? Items { get; set; }
+
+    /// <summary>Column definitions. Required.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<DataGridColumn<TItem>> Columns { get; set; } = Array.Empty<DataGridColumn<TItem>>();
+
+    /// <summary>Accessible table name rendered in &lt;caption&gt;.</summary>
+    [Parameter] public string? Caption { get; set; }
+
+    /// <summary>Visually hides the caption while keeping it for screen readers.</summary>
+    [Parameter] public bool CaptionHidden { get; set; }
+
+    /// <summary>Zebra-striped rows. Default: true.</summary>
+    [Parameter] public bool Striped { get; set; } = true;
+
+    /// <summary>Tighter row padding for compact layouts.</summary>
+    [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Stable key selector for row diffing. Falls back to object identity.</summary>
+    [Parameter] public Func<TItem, object>? RowKey { get; set; }
+
+    /// <summary>Content shown when Items is null or empty.</summary>
+    [Parameter] public RenderFragment? EmptyContent { get; set; }
+
+    /// <summary>Pass-through attributes applied to the scroll region element.</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool _hasRows => Items is { Count: > 0 };
+
+    private string _regionClass
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("grid");
+            if (Striped) sb.Append(" grid--striped");
+            if (Dense)   sb.Append(" grid--dense");
+            return sb.ToString();
+        }
+    }
+
+    private object GetKey(TItem item) => RowKey != null ? RowKey(item) : (object)item!;
+
+    private string HeaderCellClass(DataGridColumn<TItem> col)
+    {
+        var sb = new System.Text.StringBuilder("grid__cell grid__cell--header");
+        AppendAlign(sb, col.Align);
+        return sb.ToString();
+    }
+
+    private string BodyCellClass(DataGridColumn<TItem> col)
+    {
+        var sb = new System.Text.StringBuilder("grid__cell");
+        if (col.IsRowHeader) sb.Append(" grid__cell--rowheader");
+        AppendAlign(sb, col.Align);
+        return sb.ToString();
+    }
+
+    private static void AppendAlign(System.Text.StringBuilder sb, ColumnAlign align)
+    {
+        if (align == ColumnAlign.Center) sb.Append(" grid__cell--center");
+        else if (align == ColumnAlign.End) sb.Append(" grid__cell--end");
+    }
+}

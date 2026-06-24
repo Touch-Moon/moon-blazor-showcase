@@ -1,0 +1,338 @@
+@page "/"
+@using moon_blazor_showcase.Components
+
+@* Component gallery — every component from COMPONENT-CONTRACT.md driven through its
+   enums and states. Components are consumed as real Blazor components (not hand-rolled
+   markup) so their scoped CSS and accessibility behaviours apply exactly as shipped. *@
+
+<PageTitle>Component Gallery · moon-blazor-showcase</PageTitle>
+
+<div class="gallery">
+    <header class="gallery__intro">
+        <h1 class="gallery__title">Component Gallery</h1>
+        <p class="gallery__lead">
+            Every component in the library — Button, Input, Badge, Card, DataGrid, and
+            Modal — shown with all variants and states defined in
+            <code>COMPONENT-CONTRACT.md</code>. Each is a real Blazor component using
+            scoped CSS and design tokens only.
+        </p>
+    </header>
+
+    @* ── Button ───────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-button">
+        <h2 id="gallery-button" class="gallery__heading">Button</h2>
+
+        <h3 class="gallery__subheading">Variants</h3>
+        <div class="gallery__row">
+            <Button Variant="Button.ButtonVariant.Primary">Primary</Button>
+            <Button Variant="Button.ButtonVariant.Secondary">Secondary</Button>
+            <Button Variant="Button.ButtonVariant.Ghost">Ghost</Button>
+        </div>
+
+        <h3 class="gallery__subheading">Sizes</h3>
+        <div class="gallery__row">
+            <Button Size="Button.ButtonSize.Sm">Small</Button>
+            <Button Size="Button.ButtonSize.Md">Medium</Button>
+            <Button Variant="Button.ButtonVariant.Secondary" Size="Button.ButtonSize.Sm">Small</Button>
+            <Button Variant="Button.ButtonVariant.Secondary" Size="Button.ButtonSize.Md">Medium</Button>
+        </div>
+
+        <h3 class="gallery__subheading">States</h3>
+        <div class="gallery__row">
+            <Button Disabled="true">Disabled</Button>
+            <Button Variant="Button.ButtonVariant.Secondary" Disabled="true">Disabled</Button>
+            <Button Loading="true">Loading</Button>
+            <Button Variant="Button.ButtonVariant.Secondary" Loading="true">Saving…</Button>
+        </div>
+
+        <h3 class="gallery__subheading">With icons</h3>
+        <div class="gallery__row">
+            <Button>
+                <IconStart>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </IconStart>
+                <ChildContent>Download</ChildContent>
+            </Button>
+            <Button Variant="Button.ButtonVariant.Secondary">
+                <ChildContent>Continue</ChildContent>
+                <IconEnd>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </IconEnd>
+            </Button>
+            @* Icon-only: aria-label is required (contract §2) and splats onto the button. *@
+            <Button Variant="Button.ButtonVariant.Ghost" aria-label="Settings">
+                <IconStart>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="2.25" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                </IconStart>
+            </Button>
+        </div>
+    </section>
+
+    @* ── Input ────────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-input">
+        <h2 id="gallery-input" class="gallery__heading">Input</h2>
+
+        <div class="gallery__form-grid">
+            <Input Label="Full name"
+                   Placeholder="Ada Lovelace"
+                   HelpText="As it appears on your government ID."
+                   @bind-Value="_name" />
+
+            <Input Label="Email address"
+                   Type="Input.InputType.Email"
+                   Placeholder="ada@example.com"
+                   Required="true"
+                   @bind-Value="_email" />
+
+            <Input Label="Password"
+                   Type="Input.InputType.Password"
+                   @bind-Value="_password" />
+
+            <Input Label="Search"
+                   Type="Input.InputType.Search"
+                   Placeholder="Search the docs…"
+                   @bind-Value="_search" />
+
+            <Input Label="Username"
+                   Invalid="true"
+                   ErrorText="That username is already taken."
+                   @bind-Value="_username" />
+
+            <Input Label="Quantity"
+                   Type="Input.InputType.Number"
+                   Size="Input.InputSize.Sm"
+                   HelpText="Small size."
+                   @bind-Value="_quantity" />
+
+            <Input Label="Disabled" Value="Unavailable" Disabled="true" />
+
+            <Input Label="Read-only" Value="read-only-value" Readonly="true" />
+        </div>
+    </section>
+
+    @* ── Badge ────────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-badge">
+        <h2 id="gallery-badge" class="gallery__heading">Badge</h2>
+
+        <h3 class="gallery__subheading">Soft (default)</h3>
+        <div class="gallery__row">
+            <Badge Variant="Badge.BadgeVariant.Neutral">Neutral</Badge>
+            <Badge Variant="Badge.BadgeVariant.Brand">Brand</Badge>
+            <Badge Variant="Badge.BadgeVariant.Success">Success</Badge>
+            <Badge Variant="Badge.BadgeVariant.Warning">Warning</Badge>
+            <Badge Variant="Badge.BadgeVariant.Danger">Danger</Badge>
+            <Badge Variant="Badge.BadgeVariant.Info">Info</Badge>
+        </div>
+
+        <h3 class="gallery__subheading">Solid</h3>
+        <div class="gallery__row">
+            <Badge Variant="Badge.BadgeVariant.Neutral" Appearance="Badge.BadgeAppearance.Solid">Neutral</Badge>
+            <Badge Variant="Badge.BadgeVariant.Brand" Appearance="Badge.BadgeAppearance.Solid">Brand</Badge>
+            <Badge Variant="Badge.BadgeVariant.Success" Appearance="Badge.BadgeAppearance.Solid">Success</Badge>
+            <Badge Variant="Badge.BadgeVariant.Warning" Appearance="Badge.BadgeAppearance.Solid">Warning</Badge>
+            <Badge Variant="Badge.BadgeVariant.Danger" Appearance="Badge.BadgeAppearance.Solid">Danger</Badge>
+            <Badge Variant="Badge.BadgeVariant.Info" Appearance="Badge.BadgeAppearance.Solid">Info</Badge>
+        </div>
+
+        <h3 class="gallery__subheading">Outline</h3>
+        <div class="gallery__row">
+            <Badge Variant="Badge.BadgeVariant.Neutral" Appearance="Badge.BadgeAppearance.Outline">Neutral</Badge>
+            <Badge Variant="Badge.BadgeVariant.Brand" Appearance="Badge.BadgeAppearance.Outline">Brand</Badge>
+            <Badge Variant="Badge.BadgeVariant.Success" Appearance="Badge.BadgeAppearance.Outline">Success</Badge>
+            <Badge Variant="Badge.BadgeVariant.Warning" Appearance="Badge.BadgeAppearance.Outline">Warning</Badge>
+            <Badge Variant="Badge.BadgeVariant.Danger" Appearance="Badge.BadgeAppearance.Outline">Danger</Badge>
+            <Badge Variant="Badge.BadgeVariant.Info" Appearance="Badge.BadgeAppearance.Outline">Info</Badge>
+        </div>
+
+        <h3 class="gallery__subheading">Dot &amp; size</h3>
+        <div class="gallery__row">
+            <Badge Variant="Badge.BadgeVariant.Success" Dot="true">Online</Badge>
+            <Badge Variant="Badge.BadgeVariant.Warning" Dot="true">Away</Badge>
+            <Badge Variant="Badge.BadgeVariant.Danger" Appearance="Badge.BadgeAppearance.Solid" Dot="true">Offline</Badge>
+            <Badge Variant="Badge.BadgeVariant.Brand" Size="Badge.BadgeSize.Sm">Small</Badge>
+            <Badge Variant="Badge.BadgeVariant.Brand" Size="Badge.BadgeSize.Md">Medium</Badge>
+        </div>
+    </section>
+
+    @* ── Card ─────────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-card">
+        <h2 id="gallery-card" class="gallery__heading">Card</h2>
+
+        <h3 class="gallery__subheading">Elevation &amp; slots</h3>
+        <div class="gallery__card-grid">
+            <Card Elevation="Card.CardElevation.Flat">
+                <Header><strong>Flat card</strong></Header>
+                <ChildContent>
+                    Bordered surface with header, body, and footer slots separated by
+                    dividers.
+                </ChildContent>
+                <Footer>
+                    <Badge Variant="Badge.BadgeVariant.Neutral">Footer</Badge>
+                </Footer>
+            </Card>
+
+            <Card Elevation="Card.CardElevation.Raised">
+                <Header><strong>Raised card</strong></Header>
+                <ChildContent>
+                    Same structure with a drop shadow instead of a border.
+                </ChildContent>
+                <Footer>
+                    <Badge Variant="Badge.BadgeVariant.Brand">Raised</Badge>
+                </Footer>
+            </Card>
+
+            <Card Elevation="Card.CardElevation.Raised" Padding="Card.CardPadding.None">
+                <Media>
+                    <img src="assets/earthstrong/hero.svg"
+                         alt="Illustration of a field at sunrise used as sample card media" />
+                </Media>
+                <ChildContent>
+                    <div class="gallery__card-pad">
+                        Media slot with an image, plus a body. Padding is
+                        <code>None</code> so the media reaches the card edges.
+                    </div>
+                </ChildContent>
+            </Card>
+        </div>
+
+        <h3 class="gallery__subheading">Interactive &amp; link</h3>
+        <div class="gallery__card-grid">
+            <Card Interactive="true">
+                <Header><strong>Interactive</strong></Header>
+                <ChildContent>
+                    Hover and focus-within lift this card, but it is not itself a link.
+                </ChildContent>
+            </Card>
+
+            <Card Href="data">
+                <Header><strong>Link card →</strong></Header>
+                <ChildContent>
+                    The whole card is a single <code>&lt;a&gt;</code>; it is keyboard
+                    focusable and navigates to the Data page.
+                </ChildContent>
+            </Card>
+        </div>
+
+        <h3 class="gallery__subheading">Padding scale</h3>
+        <div class="gallery__card-grid">
+            <Card Padding="Card.CardPadding.Sm"><ChildContent>Padding: Sm</ChildContent></Card>
+            <Card Padding="Card.CardPadding.Md"><ChildContent>Padding: Md</ChildContent></Card>
+            <Card Padding="Card.CardPadding.Lg"><ChildContent>Padding: Lg</ChildContent></Card>
+        </div>
+    </section>
+
+    @* ── DataGrid ─────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-datagrid">
+        <h2 id="gallery-datagrid" class="gallery__heading">DataGrid</h2>
+
+        <h3 class="gallery__subheading">Striped, with row header, alignment &amp; rich cells</h3>
+        <DataGrid TItem="Person"
+                  Items="_people"
+                  Columns="_personColumns"
+                  Caption="Team roster"
+                  RowKey="p => p.Id"
+                  Striped="true" />
+
+        <h3 class="gallery__subheading">Dense &amp; empty state</h3>
+        <DataGrid TItem="Person"
+                  Items="_noPeople"
+                  Columns="_personColumns"
+                  Caption="Empty roster example"
+                  Dense="true">
+            <EmptyContent>
+                <span>No people match the current filter.</span>
+            </EmptyContent>
+        </DataGrid>
+    </section>
+
+    @* ── Modal ────────────────────────────────────────────────────────────── *@
+    <section class="gallery__section" aria-labelledby="gallery-modal">
+        <h2 id="gallery-modal" class="gallery__heading">Modal</h2>
+        <p class="gallery__note">
+            Opening a dialog moves focus into it, traps Tab within it, closes on
+            Escape or backdrop click, and restores focus to the trigger on close.
+        </p>
+        <div class="gallery__row">
+            <Button OnClick="@(() => OpenModal(Modal.ModalSize.Sm))">Small dialog</Button>
+            <Button OnClick="@(() => OpenModal(Modal.ModalSize.Md))">Medium dialog</Button>
+            <Button OnClick="@(() => OpenModal(Modal.ModalSize.Lg))">Large dialog</Button>
+        </div>
+
+        <Modal @bind-Open="_modalOpen" Size="_modalSize" Title="Confirm action">
+            <ChildContent>
+                <p>
+                    This dialog demonstrates focus management, the focus trap, and the
+                    backdrop / Escape close behaviours from the contract. Tab through the
+                    buttons below — focus stays inside the dialog.
+                </p>
+                <Input Label="Type to confirm" Placeholder="confirm" @bind-Value="_modalConfirm" />
+            </ChildContent>
+            <Footer>
+                <Button Variant="Button.ButtonVariant.Secondary" OnClick="@(() => _modalOpen = false)">Cancel</Button>
+                <Button OnClick="@(() => _modalOpen = false)">Confirm</Button>
+            </Footer>
+        </Modal>
+    </section>
+</div>
+
+@code {
+    // ── Input state ──────────────────────────────────────────────────────────
+    private string? _name;
+    private string? _email;
+    private string? _password;
+    private string? _search;
+    private string? _username = "ada";
+    private string? _quantity = "1";
+
+    // ── Modal state ──────────────────────────────────────────────────────────
+    private bool _modalOpen;
+    private Modal.ModalSize _modalSize = Modal.ModalSize.Md;
+    private string? _modalConfirm;
+
+    private void OpenModal(Modal.ModalSize size)
+    {
+        _modalSize = size;
+        _modalOpen = true;
+    }
+
+    // ── DataGrid sample data ─────────────────────────────────────────────────
+    private sealed record Person(int Id, string Name, string Role, bool Active);
+
+    private static readonly IReadOnlyList<Person> _people = new[]
+    {
+        new Person(1, "Ada Lovelace",      "Engineering", true),
+        new Person(2, "Alan Turing",       "Research",    true),
+        new Person(3, "Grace Hopper",      "Compilers",   false),
+        new Person(4, "Katherine Johnson", "Trajectory",  true),
+    };
+
+    private static readonly IReadOnlyList<Person> _noPeople = Array.Empty<Person>();
+
+    private IReadOnlyList<DataGridColumn<Person>> _personColumns = Array.Empty<DataGridColumn<Person>>();
+
+    protected override void OnInitialized()
+    {
+        _personColumns = new[]
+        {
+            new DataGridColumn<Person> { Header = "ID",   CellText = p => p.Id.ToString(), Align = ColumnAlign.End, Width = "4rem" },
+            new DataGridColumn<Person> { Header = "Name", CellText = p => p.Name, IsRowHeader = true },
+            new DataGridColumn<Person> { Header = "Role", CellText = p => p.Role },
+            new DataGridColumn<Person> { Header = "Status", Cell = StatusCell },
+        };
+    }
+
+    // Rich cell: a status Badge whose text carries the meaning (never colour alone).
+    private RenderFragment<Person> StatusCell => person =>
+        @<Badge Variant="@(person.Active ? Badge.BadgeVariant.Success : Badge.BadgeVariant.Neutral)"
+                Appearance="Badge.BadgeAppearance.Soft"
+                Dot="true">
+            @(person.Active ? "Active" : "Inactive")
+        </Badge>;
+}

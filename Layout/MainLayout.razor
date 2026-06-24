@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+
+<div class="layout">
+    <a class="layout__skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="layout__header">
+        <div class="layout__header-inner">
+            <a class="layout__brand" href="">
+                <span class="layout__brand-mark" aria-hidden="true">◆</span>
+                <span class="layout__brand-text">moon-blazor-showcase</span>
+            </a>
+            <NavMenu />
+        </div>
+    </header>
+
+    @* tabindex="-1" lets the skip link and FocusOnNavigate move focus here. *@
+    <main id="main-content" class="layout__main" tabindex="-1">
+        @Body
+    </main>
+
+    <footer class="layout__footer">
+        <p class="layout__footer-inner">
+            Self-initiated Blazor WebAssembly (.NET 8) front-end proof — built with
+            design tokens and scoped CSS. Not a production deliverable.
+        </p>
+    </footer>
+</div>

@@ -1,0 +1,75 @@
+<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soil Optimizer product illustration showing soil layers and root system">
+  <title>Soil Optimizer — soil cross-section illustration</title>
+  <defs>
+    <linearGradient id="so-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8f8"/>
+      <stop offset="100%" stop-color="#eef6ee"/>
+    </linearGradient>
+    <linearGradient id="so-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6ebd7"/>
+      <stop offset="100%" stop-color="#aed7b0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="280" fill="url(#so-sky)"/>
+
+  <!-- Ground sections -->
+  <rect x="0" y="148" width="400" height="132" fill="url(#so-ground)"/>
+  <!-- Sub-soil layers -->
+  <rect x="0" y="180" width="400" height="100" fill="#aed7b0" opacity="0.55"/>
+  <rect x="0" y="216" width="400" height="64" fill="#7dbd81" opacity="0.32"/>
+
+  <!-- Grass surface line -->
+  <path d="M0,148 C40,144 80,150 120,146 C160,142 200,148 240,144 C280,140 320,148 360,143 C380,141 392,146 400,144 L400,156 L0,156 Z" fill="#4f9e55"/>
+
+  <!-- Individual grass blades -->
+  <g stroke="#2f7d36" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7">
+    <line x1="72" y1="148" x2="68" y2="136"/>
+    <line x1="80" y1="148" x2="82" y2="134"/>
+    <line x1="152" y1="146" x2="148" y2="133"/>
+    <line x1="160" y1="146" x2="163" y2="132"/>
+    <line x1="240" y1="146" x2="237" y2="133"/>
+    <line x1="248" y1="146" x2="251" y2="134"/>
+    <line x1="316" y1="144" x2="312" y2="131"/>
+    <line x1="324" y1="144" x2="327" y2="132"/>
+  </g>
+
+  <!-- Root system centered -->
+  <g stroke="#1d5523" stroke-linecap="round" fill="none">
+    <!-- Main tap root -->
+    <line x1="200" y1="156" x2="200" y2="252" stroke-width="3"/>
+    <!-- Primary branches -->
+    <path d="M200,182 Q170,196 148,210" stroke-width="2"/>
+    <path d="M200,182 Q230,196 252,210" stroke-width="2"/>
+    <path d="M200,210 Q175,224 158,234" stroke-width="1.5"/>
+    <path d="M200,210 Q225,224 242,234" stroke-width="1.5"/>
+    <!-- Fine roots -->
+    <path d="M200,234 Q188,244 180,250" stroke-width="1"/>
+    <path d="M200,234 Q212,244 220,250" stroke-width="1"/>
+    <path d="M148,210 Q136,218 130,224" stroke-width="1"/>
+    <path d="M252,210 Q264,218 270,224" stroke-width="1"/>
+  </g>
+
+  <!-- Soil microbe dots -->
+  <g fill="#2f7d36" opacity="0.4">
+    <circle cx="120" cy="168" r="3"/>
+    <circle cx="136" cy="185" r="2.5"/>
+    <circle cx="108" cy="196" r="2"/>
+    <circle cx="278" cy="172" r="3"/>
+    <circle cx="292" cy="190" r="2.5"/>
+    <circle cx="270" cy="204" r="2"/>
+    <circle cx="156" cy="226" r="2"/>
+    <circle cx="246" cy="222" r="2"/>
+  </g>
+
+  <!-- Soil particle texture dots (very subtle) -->
+  <g fill="#246a2b" opacity="0.12">
+    <circle cx="80" cy="172" r="1.5"/>
+    <circle cx="96" cy="192" r="1.5"/>
+    <circle cx="68" cy="208" r="1.5"/>
+    <circle cx="316" cy="174" r="1.5"/>
+    <circle cx="332" cy="196" r="1.5"/>
+    <circle cx="308" cy="218" r="1.5"/>
+  </g>
+</svg>

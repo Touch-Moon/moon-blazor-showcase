@@ -1,0 +1,5 @@
+{
+  "Source": "wwwroot/css/tokens.scss",
+  "Target": "wwwroot/css/tokens.css",
+  "Arguments": "--style=expanded --no-source-map"
+}

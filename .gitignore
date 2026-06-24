@@ -1,0 +1,19 @@
+## .NET build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## SassCompiler generated output (regenerated on every build/publish)
+wwwroot/css/tokens.css
+wwwroot/css/tokens.css.map
+
+## Publish output
+publish/
+*.user
+
+## IDE / OS
+.vs/
+.vscode/
+.idea/
+*.DS_Store

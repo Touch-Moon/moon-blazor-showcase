@@ -1,0 +1,76 @@
+@namespace moon_blazor_showcase.Components
+
+@if (Href != null)
+{
+    <a class="@_css" href="@Href" @attributes="AdditionalAttributes">
+        @if (Media != null)    { <div class="card__media">@Media</div> }
+        @if (Header != null)   { <div class="card__header">@Header</div> }
+        @if (ChildContent != null) { <div class="card__body">@ChildContent</div> }
+        @if (Footer != null)   { <div class="card__footer">@Footer</div> }
+    </a>
+}
+else
+{
+    <article class="@_css" @attributes="AdditionalAttributes">
+        @if (Media != null)    { <div class="card__media">@Media</div> }
+        @if (Header != null)   { <div class="card__header">@Header</div> }
+        @if (ChildContent != null) { <div class="card__body">@ChildContent</div> }
+        @if (Footer != null)   { <div class="card__footer">@Footer</div> }
+    </article>
+}
+
+@code {
+    /// <summary>Border (Flat) or drop shadow (Raised) elevation.</summary>
+    public enum CardElevation { Flat, Raised }
+
+    /// <summary>Inner padding scale for header/body/footer slots.</summary>
+    public enum CardPadding { None, Sm, Md, Lg }
+
+    /// <summary>Visual elevation style. Default: Flat.</summary>
+    [Parameter] public CardElevation Elevation { get; set; } = CardElevation.Flat;
+
+    /// <summary>Inner padding scale. Default: Md.</summary>
+    [Parameter] public CardPadding Padding { get; set; } = CardPadding.Md;
+
+    /// <summary>Enables hover/focus affordances. Automatically true when Href is set.</summary>
+    [Parameter] public bool Interactive { get; set; }
+
+    /// <summary>Renders the root element as &lt;a&gt; making the whole card a link.</summary>
+    [Parameter] public string? Href { get; set; }
+
+    /// <summary>Optional top media slot (images, video thumbnails, etc.).</summary>
+    [Parameter] public RenderFragment? Media { get; set; }
+
+    /// <summary>Optional header slot, separated from the body by a divider.</summary>
+    [Parameter] public RenderFragment? Header { get; set; }
+
+    /// <summary>Card body content.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Optional footer/action slot.</summary>
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    /// <summary>Pass-through attributes applied to the root element (id, data-*, aria-*, etc.).</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool _isInteractive => Interactive || Href != null;
+
+    private string _css
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("card");
+            if (Elevation == CardElevation.Raised) sb.Append(" card--raised");
+            if (_isInteractive) sb.Append(" card--interactive");
+            sb.Append(Padding switch
+            {
+                CardPadding.None => " card--pad-none",
+                CardPadding.Sm   => " card--pad-sm",
+                CardPadding.Lg   => " card--pad-lg",
+                _                => " card--pad-md",
+            });
+            return sb.ToString();
+        }
+    }
+}

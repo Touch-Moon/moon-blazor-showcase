@@ -1,0 +1,315 @@
+// ============================================================================
+// tokens.scss — the single design-token layer for moon-blazor-showcase
+// ----------------------------------------------------------------------------
+// Authored in SCSS, compiled to wwwroot/css/tokens.css by AspNetCore.SassCompiler
+// (see sasscompiler.json). Everything downstream — layout, components, pages —
+// consumes ONLY the CSS custom properties declared here.
+//
+// Hard rule (enforced by COMPONENT-CONTRACT.md): no component may hard-code a
+// color, spacing value, font size, radius, shadow, or z-index. Use the tokens.
+// ============================================================================
+
+// --- Build-time SCSS scales (not emitted directly) --------------------------
+$space-base: 4px; // 4px spacing system: --space-{n} == n * 4px
+$space-steps: 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24;
+
+:root {
+  // ==========================================================================
+  // COLOR — primitives
+  // ==========================================================================
+
+  // Brand: agricultural green (fits the Earth Strong concept rebuild).
+  --color-brand-50:  #eef6ee;
+  --color-brand-100: #d6ebd7;
+  --color-brand-200: #aed7b0;
+  --color-brand-300: #7dbd81;
+  --color-brand-400: #4f9e55;
+  --color-brand-500: #2f7d36;
+  --color-brand-600: #246a2b; // primary action
+  --color-brand-700: #1d5523;
+  --color-brand-800: #18441d;
+  --color-brand-900: #123317;
+
+  // Neutral ramp (cool gray).
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #f7f8f8;
+  --color-neutral-100: #eceef0;
+  --color-neutral-200: #dde0e3;
+  --color-neutral-300: #c4c9ce;
+  --color-neutral-400: #9aa1a9;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5159;
+  --color-neutral-700: #353a41;
+  --color-neutral-800: #22262b;
+  --color-neutral-900: #15171a;
+
+  // ==========================================================================
+  // COLOR — semantic roles (use these, not the primitives, in components)
+  // ==========================================================================
+  --color-bg:             var(--color-neutral-0);
+  --color-surface:        var(--color-neutral-0);
+  --color-surface-raised: var(--color-neutral-50);
+  --color-surface-sunken: var(--color-neutral-50);
+
+  --color-text:         var(--color-neutral-900);
+  --color-text-muted:   var(--color-neutral-600); // AA on white for normal text
+  --color-text-subtle:  var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-0);
+
+  --color-border:        var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+
+  --color-primary:        var(--color-brand-600);
+  --color-primary-hover:  var(--color-brand-700);
+  --color-primary-active: var(--color-brand-800);
+  --color-on-primary:     var(--color-neutral-0);
+
+  --color-focus-ring: var(--color-brand-500);
+  --color-overlay:    rgba(15, 23, 26, 0.5); // modal scrim
+
+  // Feedback — base (AA text on white) + soft (tint background).
+  --color-success:      #157347;
+  --color-success-soft: #e3f3e9;
+  --color-warning:      #8a5a00; // dark amber, AA as text
+  --color-warning-soft: #fbf0d8;
+  --color-danger:       #b42318;
+  --color-danger-soft:  #fbeae8;
+  --color-info:         #1f6feb;
+  --color-info-soft:    #e6f0fe;
+
+  // ==========================================================================
+  // SPACING — 4px scale (generated). --space-1 == 4px ... --space-24 == 96px
+  // ==========================================================================
+  @each $step in $space-steps {
+    --space-#{$step}: #{$step * $space-base};
+  }
+
+  // ==========================================================================
+  // TYPOGRAPHY
+  // ==========================================================================
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --font-size-xs:  0.75rem;   // 12px
+  --font-size-sm:  0.875rem;  // 14px
+  --font-size-md:  1rem;      // 16px (base)
+  --font-size-lg:  1.125rem;  // 18px
+  --font-size-xl:  1.375rem;  // 22px
+  --font-size-2xl: 1.75rem;   // 28px
+  --font-size-3xl: 2.25rem;   // 36px
+  --font-size-4xl: 3rem;      // 48px (display)
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-tight:   1.15;
+  --line-height-snug:    1.3;
+  --line-height-normal:  1.55;
+  --line-height-relaxed: 1.7;
+
+  --letter-spacing-tight:  -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide:   0.04em;
+
+  // ==========================================================================
+  // RADIUS
+  // ==========================================================================
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  // ==========================================================================
+  // SHADOW (elevation)
+  // ==========================================================================
+  --shadow-xs: 0 1px 2px rgba(15, 23, 26, 0.06);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 26, 0.08), 0 1px 2px rgba(15, 23, 26, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 26, 0.10);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 26, 0.14);
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-focus-ring) 35%, transparent);
+
+  // ==========================================================================
+  // MOTION
+  // ==========================================================================
+  --transition-fast: 120ms;
+  --transition-base: 200ms;
+  --ease-standard:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  // ==========================================================================
+  // Z-INDEX (layering scale)
+  // ==========================================================================
+  --z-base:     0;
+  --z-dropdown: 1000;
+  --z-sticky:   1100;
+  --z-overlay:  1200;
+  --z-modal:    1300;
+  --z-toast:    1400;
+
+  // ==========================================================================
+  // LAYOUT
+  // ==========================================================================
+  --layout-max-width: 72rem; // ~1152px content column
+  --layout-gutter:    var(--space-4);
+  --header-height:    64px;
+}
+
+// ============================================================================
+// RESET — minimal, modern
+// ============================================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+// ============================================================================
+// BASE TYPOGRAPHY
+// ============================================================================
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-md); }
+h6 {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+small {
+  font-size: var(--font-size-sm);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+// ============================================================================
+// FOCUS — keyboard users only, consistent ring from tokens
+// ============================================================================
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// ============================================================================
+// UTILITY — screen-reader-only text (icon-only controls, table captions, etc.)
+// ============================================================================
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ============================================================================
+// MOTION PREFERENCES
+// ============================================================================
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

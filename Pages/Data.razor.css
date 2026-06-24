@@ -1,0 +1,92 @@
+.data-page {
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding: var(--space-8) var(--layout-gutter);
+}
+
+.data-page__heading {
+    margin-bottom: var(--space-2);
+}
+
+.data-page__lead {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+}
+
+/* ── Loading / error state container ───────────────────────────────────────── */
+
+.data-page__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-16) var(--space-4);
+    text-align: center;
+}
+
+/* ── Loading spinner ────────────────────────────────────────────────────────── */
+
+.data-page__spinner {
+    display: block;
+    width: var(--space-8);
+    height: var(--space-8);
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: var(--radius-full);
+    animation: data-page-spin 0.75s linear infinite;
+    /* prefers-reduced-motion: global tokens.scss suppresses all animations */
+}
+
+@keyframes data-page-spin {
+    to { transform: rotate(360deg); }
+}
+
+.data-page__state-text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
+}
+
+/* ── Error state ────────────────────────────────────────────────────────────── */
+
+.data-page__error-text {
+    color: var(--color-danger);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+}
+
+.data-page__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast) var(--ease-standard),
+        border-color var(--transition-fast) var(--ease-standard);
+}
+
+.data-page__retry:hover {
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+}
+
+.data-page__retry:focus-visible {
+    box-shadow: var(--shadow-focus);
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ── Empty state (rendered inside DataGrid's EmptyContent slot) ─────────────── */
+
+.data-page__empty {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
+    text-align: center;
+    padding: var(--space-6);
+}
